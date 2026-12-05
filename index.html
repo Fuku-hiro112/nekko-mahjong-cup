@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: ページタイトル（Discordに貼ったときのリンク名になります） -->
+<title>ねっ子麻雀大会 ｜ ねっこ集会所</title>
+<!-- EDIT: 説明文（Discordのリンクプレビューに出ます） -->
+<meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっこ集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人卓の勝ち上がりトーナメント方式で、優勝者と最高得点者を決めます。">
+<!-- 検索結果に出したくないページなので、クローラーには載せない指示を出しています。
+     防げるのは「検索からの偶然の発見」だけで、URLを知っている人には効きません。
+     Discordのリンクプレビュー（下のog:）は、この指定とは別系統なので従来どおり出ます。 -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ねっ子麻雀大会 ｜ ねっこ集会所">
+<!-- ねねち賞は検討中のため伏せています。復活させるときは「・ねねち賞」を戻してください。
+     （このページ内の「ねねち賞」は4か所。すべて同じ印のコメントを付けてあります） -->
+<meta property="og:description" content="その配牌、咲かせにいこう。2027.01.29(金) 20:00 スタート。応募は1月22日(金)23:59まで。勝ち上がりトーナメントで優勝者・最高得点者を決めます。">
+<!-- EDIT: Discordのリンクプレビューに出す画像（sd_generate.py --preset ogp で作り直せます。sd-images.json 参照） -->
+<!-- EDIT: 公開URL。Discord のプレビュー画像は絶対URLでないと出ない -->
+<meta property="og:url" content="https://fuku-hiro112.github.io/nekko-mahjong-cup/">
+<meta property="og:image" content="https://fuku-hiro112.github.io/nekko-mahjong-cup/assets/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#FFE866">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='6' width='72' height='88' rx='14' fill='%23FFFFFF' stroke='%233B2142' stroke-width='6'/><text x='50' y='72' font-size='58' text-anchor='middle' fill='%23FF6FA8' font-family='sans-serif' font-weight='900'>中</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 見出しと数字は極太の Dela Gothic One、本文は Zen Maru Gothic。実際に画面に出た文字のぶんだけ落ちてきます。 -->
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- 図形と牌の定義。牌は tools/gen_tiles.py が書き出します（TILES の区間は直接編集しない） -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="ic-petal" viewBox="0 0 40 40"><path d="M20 2c6 6 10 11 10 17a10 10 0 1 1-20 0c0-6 4-11 10-17z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 64 64"><path d="M32 4l7.6 17.2L58 23.4 44.4 35.8 48.2 54 32 44.6 15.8 54l3.8-18.2L6 23.4l18.4-2.2z"/></symbol>
+  <symbol id="ic-sparkle" viewBox="0 0 64 64"><path d="M32 2c2.5 16 11.5 27 30 30-18.5 3-27.5 14-30 30-2.5-16-11.5-27-30-30 18.5-3 27.5-14 30-30z"/></symbol>
+  <!-- TILES:START (tools/gen_tiles.py が生成。直接編集しない) -->
+  <defs><linearGradient id="pai-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6EEDD"/></linearGradient><linearGradient id="pai-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4DB38E"/><stop offset="1" stop-color="#2F8F6C"/></linearGradient></defs>
+  <symbol id="t-m1" viewBox="0 0 60 86"><title>1萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">一</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m2" viewBox="0 0 60 86"><title>2萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">二</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m3" viewBox="0 0 60 86"><title>3萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">三</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m4" viewBox="0 0 60 86"><title>4萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">四</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m5" viewBox="0 0 60 86"><title>5萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">五</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m6" viewBox="0 0 60 86"><title>6萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">六</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m7" viewBox="0 0 60 86"><title>7萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">七</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m8" viewBox="0 0 60 86"><title>8萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">八</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-m9" viewBox="0 0 60 86"><title>9萬</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="36" text-anchor="middle" font-size="31" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">九</text><text x="30" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">萬</text></symbol>
+  <symbol id="t-p1" viewBox="0 0 60 86"><title>1筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="30" cy="40" r="14.0" fill="#C23B3B"/><circle cx="30" cy="40" r="9.52" fill="#FFF8EC"/><circle cx="30" cy="40" r="5.88" fill="#C23B3B"/></symbol>
+  <symbol id="t-p2" viewBox="0 0 60 86"><title>2筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="30" cy="22" r="9.5" fill="#2E8B57"/><circle cx="30" cy="22" r="6.46" fill="#FFF8EC"/><circle cx="30" cy="22" r="3.99" fill="#2E8B57"/><circle cx="30" cy="58" r="9.5" fill="#2F6DB5"/><circle cx="30" cy="58" r="6.46" fill="#FFF8EC"/><circle cx="30" cy="58" r="3.99" fill="#2F6DB5"/></symbol>
+  <symbol id="t-p3" viewBox="0 0 60 86"><title>3筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="17" cy="17" r="8.5" fill="#2F6DB5"/><circle cx="17" cy="17" r="5.78" fill="#FFF8EC"/><circle cx="17" cy="17" r="3.57" fill="#2F6DB5"/><circle cx="30" cy="40" r="8.5" fill="#C23B3B"/><circle cx="30" cy="40" r="5.78" fill="#FFF8EC"/><circle cx="30" cy="40" r="3.57" fill="#C23B3B"/><circle cx="43" cy="63" r="8.5" fill="#2E8B57"/><circle cx="43" cy="63" r="5.78" fill="#FFF8EC"/><circle cx="43" cy="63" r="3.57" fill="#2E8B57"/></symbol>
+  <symbol id="t-p4" viewBox="0 0 60 86"><title>4筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="18" cy="22" r="8.5" fill="#2E8B57"/><circle cx="18" cy="22" r="5.78" fill="#FFF8EC"/><circle cx="18" cy="22" r="3.57" fill="#2E8B57"/><circle cx="42" cy="22" r="8.5" fill="#2F6DB5"/><circle cx="42" cy="22" r="5.78" fill="#FFF8EC"/><circle cx="42" cy="22" r="3.57" fill="#2F6DB5"/><circle cx="18" cy="58" r="8.5" fill="#2F6DB5"/><circle cx="18" cy="58" r="5.78" fill="#FFF8EC"/><circle cx="18" cy="58" r="3.57" fill="#2F6DB5"/><circle cx="42" cy="58" r="8.5" fill="#2E8B57"/><circle cx="42" cy="58" r="5.78" fill="#FFF8EC"/><circle cx="42" cy="58" r="3.57" fill="#2E8B57"/></symbol>
+  <symbol id="t-p5" viewBox="0 0 60 86"><title>5筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="17" cy="19" r="8.0" fill="#2F6DB5"/><circle cx="17" cy="19" r="5.44" fill="#FFF8EC"/><circle cx="17" cy="19" r="3.36" fill="#2F6DB5"/><circle cx="43" cy="19" r="8.0" fill="#2E8B57"/><circle cx="43" cy="19" r="5.44" fill="#FFF8EC"/><circle cx="43" cy="19" r="3.36" fill="#2E8B57"/><circle cx="30" cy="40" r="8.0" fill="#C23B3B"/><circle cx="30" cy="40" r="5.44" fill="#FFF8EC"/><circle cx="30" cy="40" r="3.36" fill="#C23B3B"/><circle cx="17" cy="61" r="8.0" fill="#2E8B57"/><circle cx="17" cy="61" r="5.44" fill="#FFF8EC"/><circle cx="17" cy="61" r="3.36" fill="#2E8B57"/><circle cx="43" cy="61" r="8.0" fill="#2F6DB5"/><circle cx="43" cy="61" r="5.44" fill="#FFF8EC"/><circle cx="43" cy="61" r="3.36" fill="#2F6DB5"/></symbol>
+  <symbol id="t-p6" viewBox="0 0 60 86"><title>6筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="19" cy="17" r="7.6" fill="#2E8B57"/><circle cx="19" cy="17" r="5.17" fill="#FFF8EC"/><circle cx="19" cy="17" r="3.19" fill="#2E8B57"/><circle cx="41" cy="17" r="7.6" fill="#2E8B57"/><circle cx="41" cy="17" r="5.17" fill="#FFF8EC"/><circle cx="41" cy="17" r="3.19" fill="#2E8B57"/><circle cx="19" cy="40" r="7.6" fill="#C23B3B"/><circle cx="19" cy="40" r="5.17" fill="#FFF8EC"/><circle cx="19" cy="40" r="3.19" fill="#C23B3B"/><circle cx="41" cy="40" r="7.6" fill="#C23B3B"/><circle cx="41" cy="40" r="5.17" fill="#FFF8EC"/><circle cx="41" cy="40" r="3.19" fill="#C23B3B"/><circle cx="19" cy="63" r="7.6" fill="#C23B3B"/><circle cx="19" cy="63" r="5.17" fill="#FFF8EC"/><circle cx="19" cy="63" r="3.19" fill="#C23B3B"/><circle cx="41" cy="63" r="7.6" fill="#C23B3B"/><circle cx="41" cy="63" r="5.17" fill="#FFF8EC"/><circle cx="41" cy="63" r="3.19" fill="#C23B3B"/></symbol>
+  <symbol id="t-p7" viewBox="0 0 60 86"><title>7筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="14" cy="14" r="6.6" fill="#2E8B57"/><circle cx="14" cy="14" r="4.49" fill="#FFF8EC"/><circle cx="14" cy="14" r="2.77" fill="#2E8B57"/><circle cx="28" cy="23" r="6.6" fill="#2E8B57"/><circle cx="28" cy="23" r="4.49" fill="#FFF8EC"/><circle cx="28" cy="23" r="2.77" fill="#2E8B57"/><circle cx="42" cy="32" r="6.6" fill="#2E8B57"/><circle cx="42" cy="32" r="4.49" fill="#FFF8EC"/><circle cx="42" cy="32" r="2.77" fill="#2E8B57"/><circle cx="19" cy="52" r="6.6" fill="#C23B3B"/><circle cx="19" cy="52" r="4.49" fill="#FFF8EC"/><circle cx="19" cy="52" r="2.77" fill="#C23B3B"/><circle cx="41" cy="52" r="6.6" fill="#C23B3B"/><circle cx="41" cy="52" r="4.49" fill="#FFF8EC"/><circle cx="41" cy="52" r="2.77" fill="#C23B3B"/><circle cx="19" cy="67" r="6.6" fill="#C23B3B"/><circle cx="19" cy="67" r="4.49" fill="#FFF8EC"/><circle cx="19" cy="67" r="2.77" fill="#C23B3B"/><circle cx="41" cy="67" r="6.6" fill="#C23B3B"/><circle cx="41" cy="67" r="4.49" fill="#FFF8EC"/><circle cx="41" cy="67" r="2.77" fill="#C23B3B"/></symbol>
+  <symbol id="t-p8" viewBox="0 0 60 86"><title>8筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="20" cy="14" r="6.4" fill="#2F6DB5"/><circle cx="20" cy="14" r="4.35" fill="#FFF8EC"/><circle cx="20" cy="14" r="2.69" fill="#2F6DB5"/><circle cx="20" cy="31" r="6.4" fill="#2F6DB5"/><circle cx="20" cy="31" r="4.35" fill="#FFF8EC"/><circle cx="20" cy="31" r="2.69" fill="#2F6DB5"/><circle cx="20" cy="49" r="6.4" fill="#2F6DB5"/><circle cx="20" cy="49" r="4.35" fill="#FFF8EC"/><circle cx="20" cy="49" r="2.69" fill="#2F6DB5"/><circle cx="20" cy="66" r="6.4" fill="#2F6DB5"/><circle cx="20" cy="66" r="4.35" fill="#FFF8EC"/><circle cx="20" cy="66" r="2.69" fill="#2F6DB5"/><circle cx="40" cy="14" r="6.4" fill="#2F6DB5"/><circle cx="40" cy="14" r="4.35" fill="#FFF8EC"/><circle cx="40" cy="14" r="2.69" fill="#2F6DB5"/><circle cx="40" cy="31" r="6.4" fill="#2F6DB5"/><circle cx="40" cy="31" r="4.35" fill="#FFF8EC"/><circle cx="40" cy="31" r="2.69" fill="#2F6DB5"/><circle cx="40" cy="49" r="6.4" fill="#2F6DB5"/><circle cx="40" cy="49" r="4.35" fill="#FFF8EC"/><circle cx="40" cy="49" r="2.69" fill="#2F6DB5"/><circle cx="40" cy="66" r="6.4" fill="#2F6DB5"/><circle cx="40" cy="66" r="4.35" fill="#FFF8EC"/><circle cx="40" cy="66" r="2.69" fill="#2F6DB5"/></symbol>
+  <symbol id="t-p9" viewBox="0 0 60 86"><title>9筒</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><circle cx="15" cy="17" r="6.2" fill="#2E8B57"/><circle cx="15" cy="17" r="4.22" fill="#FFF8EC"/><circle cx="15" cy="17" r="2.60" fill="#2E8B57"/><circle cx="15" cy="40" r="6.2" fill="#2E8B57"/><circle cx="15" cy="40" r="4.22" fill="#FFF8EC"/><circle cx="15" cy="40" r="2.60" fill="#2E8B57"/><circle cx="15" cy="63" r="6.2" fill="#2E8B57"/><circle cx="15" cy="63" r="4.22" fill="#FFF8EC"/><circle cx="15" cy="63" r="2.60" fill="#2E8B57"/><circle cx="30" cy="17" r="6.2" fill="#C23B3B"/><circle cx="30" cy="17" r="4.22" fill="#FFF8EC"/><circle cx="30" cy="17" r="2.60" fill="#C23B3B"/><circle cx="30" cy="40" r="6.2" fill="#C23B3B"/><circle cx="30" cy="40" r="4.22" fill="#FFF8EC"/><circle cx="30" cy="40" r="2.60" fill="#C23B3B"/><circle cx="30" cy="63" r="6.2" fill="#C23B3B"/><circle cx="30" cy="63" r="4.22" fill="#FFF8EC"/><circle cx="30" cy="63" r="2.60" fill="#C23B3B"/><circle cx="45" cy="17" r="6.2" fill="#2F6DB5"/><circle cx="45" cy="17" r="4.22" fill="#FFF8EC"/><circle cx="45" cy="17" r="2.60" fill="#2F6DB5"/><circle cx="45" cy="40" r="6.2" fill="#2F6DB5"/><circle cx="45" cy="40" r="4.22" fill="#FFF8EC"/><circle cx="45" cy="40" r="2.60" fill="#2F6DB5"/><circle cx="45" cy="63" r="6.2" fill="#2F6DB5"/><circle cx="45" cy="63" r="4.22" fill="#FFF8EC"/><circle cx="45" cy="63" r="2.60" fill="#2F6DB5"/></symbol>
+  <symbol id="t-s1" viewBox="0 0 60 86"><title>1索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><ellipse cx="29" cy="46" rx="11" ry="15" fill="#2E8B57"/><path d="M22 58 Q14 66 18 74 Q24 66 30 60Z" fill="#2F6DB5"/><path d="M36 58 Q46 64 42 74 Q35 66 31 60Z" fill="#C23B3B"/><circle cx="34" cy="28" r="7" fill="#2E8B57"/><path d="M40 27 L47 30 L40 32Z" fill="#E0A21B"/><circle cx="35" cy="26.5" r="1.6" fill="#FFF8EC"/><path d="M31 21 Q30 12 36 11 Q34 16 36 21Z" fill="#C23B3B"/><ellipse cx="27" cy="46" rx="5" ry="9" fill="#FFF8EC" fill-opacity=".35"/></symbol>
+  <symbol id="t-s2" viewBox="0 0 60 86"><title>2索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="26.25" y="10.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="27.85" y="11.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="18.0" y2="18.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="26.0" y2="26.0" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="46.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="27.85" y="47.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="54.0" y2="54.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="62.0" y2="62.0" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s3" viewBox="0 0 60 86"><title>3索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="26.25" y="10.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="27.85" y="11.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="18.0" y2="18.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="26.0" y2="26.0" stroke="#FFF8EC" stroke-width="1.4"/><rect x="15.25" y="46.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="16.85" y="47.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="15.25" x2="22.75" y1="54.0" y2="54.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="15.25" x2="22.75" y1="62.0" y2="62.0" stroke="#FFF8EC" stroke-width="1.4"/><rect x="37.25" y="46.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="38.85" y="47.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="37.25" x2="44.75" y1="54.0" y2="54.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="37.25" x2="44.75" y1="62.0" y2="62.0" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s4" viewBox="0 0 60 86"><title>4索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="15.25" y="10.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="16.85" y="11.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="15.25" x2="22.75" y1="18.0" y2="18.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="15.25" x2="22.75" y1="26.0" y2="26.0" stroke="#FFF8EC" stroke-width="1.4"/><rect x="37.25" y="10.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="38.85" y="11.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="37.25" x2="44.75" y1="18.0" y2="18.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="37.25" x2="44.75" y1="26.0" y2="26.0" stroke="#FFF8EC" stroke-width="1.4"/><rect x="15.25" y="46.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="16.85" y="47.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="15.25" x2="22.75" y1="54.0" y2="54.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="15.25" x2="22.75" y1="62.0" y2="62.0" stroke="#FFF8EC" stroke-width="1.4"/><rect x="37.25" y="46.0" width="7.5" height="24" rx="3" fill="#2E8B57"/><rect x="38.85" y="47.5" width="4.3" height="21" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="37.25" x2="44.75" y1="54.0" y2="54.0" stroke="#FFF8EC" stroke-width="1.4"/><line x1="37.25" x2="44.75" y1="62.0" y2="62.0" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s5" viewBox="0 0 60 86"><title>5索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="11.25" y="10.0" width="7.5" height="20" rx="3" fill="#2E8B57"/><rect x="12.85" y="11.5" width="4.3" height="17" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="11.25" x2="18.75" y1="16.7" y2="16.7" stroke="#FFF8EC" stroke-width="1.4"/><line x1="11.25" x2="18.75" y1="23.3" y2="23.3" stroke="#FFF8EC" stroke-width="1.4"/><rect x="41.25" y="10.0" width="7.5" height="20" rx="3" fill="#2E8B57"/><rect x="42.85" y="11.5" width="4.3" height="17" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="41.25" x2="48.75" y1="16.7" y2="16.7" stroke="#FFF8EC" stroke-width="1.4"/><line x1="41.25" x2="48.75" y1="23.3" y2="23.3" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="30.0" width="7.5" height="20" rx="3" fill="#C23B3B"/><rect x="27.85" y="31.5" width="4.3" height="17" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="36.7" y2="36.7" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="43.3" y2="43.3" stroke="#FFF8EC" stroke-width="1.4"/><rect x="11.25" y="50.0" width="7.5" height="20" rx="3" fill="#2E8B57"/><rect x="12.85" y="51.5" width="4.3" height="17" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="11.25" x2="18.75" y1="56.7" y2="56.7" stroke="#FFF8EC" stroke-width="1.4"/><line x1="11.25" x2="18.75" y1="63.3" y2="63.3" stroke="#FFF8EC" stroke-width="1.4"/><rect x="41.25" y="50.0" width="7.5" height="20" rx="3" fill="#2E8B57"/><rect x="42.85" y="51.5" width="4.3" height="17" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="41.25" x2="48.75" y1="56.7" y2="56.7" stroke="#FFF8EC" stroke-width="1.4"/><line x1="41.25" x2="48.75" y1="63.3" y2="63.3" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s6" viewBox="0 0 60 86"><title>6索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="15.25" y="7.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="16.85" y="9.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="15.25" x2="22.75" y1="13.8" y2="13.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="15.25" x2="22.75" y1="20.2" y2="20.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="15.25" y="30.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="16.85" y="32.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="15.25" x2="22.75" y1="36.8" y2="36.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="15.25" x2="22.75" y1="43.2" y2="43.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="15.25" y="53.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="16.85" y="55.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="15.25" x2="22.75" y1="59.8" y2="59.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="15.25" x2="22.75" y1="66.2" y2="66.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="37.25" y="7.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="38.85" y="9.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="37.25" x2="44.75" y1="13.8" y2="13.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="37.25" x2="44.75" y1="20.2" y2="20.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="37.25" y="30.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="38.85" y="32.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="37.25" x2="44.75" y1="36.8" y2="36.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="37.25" x2="44.75" y1="43.2" y2="43.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="37.25" y="53.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="38.85" y="55.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="37.25" x2="44.75" y1="59.8" y2="59.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="37.25" x2="44.75" y1="66.2" y2="66.2" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s7" viewBox="0 0 60 86"><title>7索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="26.25" y="5.5" width="7.5" height="19" rx="3" fill="#C23B3B"/><rect x="27.85" y="7.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="11.8" y2="11.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="18.2" y2="18.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="12.25" y="32.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="13.85" y="34.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="12.25" x2="19.75" y1="38.8" y2="38.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="12.25" x2="19.75" y1="45.2" y2="45.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="32.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="27.85" y="34.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="38.8" y2="38.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="45.2" y2="45.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="40.25" y="32.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="41.85" y="34.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="40.25" x2="47.75" y1="38.8" y2="38.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="40.25" x2="47.75" y1="45.2" y2="45.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="12.25" y="55.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="13.85" y="57.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="12.25" x2="19.75" y1="61.8" y2="61.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="12.25" x2="19.75" y1="68.2" y2="68.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="55.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="27.85" y="57.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="61.8" y2="61.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="68.2" y2="68.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="40.25" y="55.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="41.85" y="57.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="40.25" x2="47.75" y1="61.8" y2="61.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="40.25" x2="47.75" y1="68.2" y2="68.2" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s8" viewBox="0 0 60 86"><title>8索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="7.25" y="11.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="8.85" y="12.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="7.25" x2="14.75" y1="18.3" y2="18.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="7.25" x2="14.75" y1="25.7" y2="25.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="19.25" y="11.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="20.85" y="12.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="19.25" x2="26.75" y1="18.3" y2="18.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="19.25" x2="26.75" y1="25.7" y2="25.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="33.25" y="11.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="34.85" y="12.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="33.25" x2="40.75" y1="18.3" y2="18.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="33.25" x2="40.75" y1="25.7" y2="25.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="45.25" y="11.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="46.85" y="12.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="45.25" x2="52.75" y1="18.3" y2="18.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="45.25" x2="52.75" y1="25.7" y2="25.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="7.25" y="47.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="8.85" y="48.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="7.25" x2="14.75" y1="54.3" y2="54.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="7.25" x2="14.75" y1="61.7" y2="61.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="19.25" y="47.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="20.85" y="48.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="19.25" x2="26.75" y1="54.3" y2="54.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="19.25" x2="26.75" y1="61.7" y2="61.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="33.25" y="47.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="34.85" y="48.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="33.25" x2="40.75" y1="54.3" y2="54.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="33.25" x2="40.75" y1="61.7" y2="61.7" stroke="#FFF8EC" stroke-width="1.4"/><rect x="45.25" y="47.0" width="7.5" height="22" rx="3" fill="#2E8B57"/><rect x="46.85" y="48.5" width="4.3" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="45.25" x2="52.75" y1="54.3" y2="54.3" stroke="#FFF8EC" stroke-width="1.4"/><line x1="45.25" x2="52.75" y1="61.7" y2="61.7" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-s9" viewBox="0 0 60 86"><title>9索</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="11.25" y="7.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="12.85" y="9.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="11.25" x2="18.75" y1="13.8" y2="13.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="11.25" x2="18.75" y1="20.2" y2="20.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="11.25" y="30.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="12.85" y="32.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="11.25" x2="18.75" y1="36.8" y2="36.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="11.25" x2="18.75" y1="43.2" y2="43.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="11.25" y="53.5" width="7.5" height="19" rx="3" fill="#2E8B57"/><rect x="12.85" y="55.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="11.25" x2="18.75" y1="59.8" y2="59.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="11.25" x2="18.75" y1="66.2" y2="66.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="7.5" width="7.5" height="19" rx="3" fill="#C23B3B"/><rect x="27.85" y="9.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="13.8" y2="13.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="20.2" y2="20.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="30.5" width="7.5" height="19" rx="3" fill="#C23B3B"/><rect x="27.85" y="32.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="36.8" y2="36.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="43.2" y2="43.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="26.25" y="53.5" width="7.5" height="19" rx="3" fill="#C23B3B"/><rect x="27.85" y="55.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="26.25" x2="33.75" y1="59.8" y2="59.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="26.25" x2="33.75" y1="66.2" y2="66.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="41.25" y="7.5" width="7.5" height="19" rx="3" fill="#2F6DB5"/><rect x="42.85" y="9.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="41.25" x2="48.75" y1="13.8" y2="13.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="41.25" x2="48.75" y1="20.2" y2="20.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="41.25" y="30.5" width="7.5" height="19" rx="3" fill="#2F6DB5"/><rect x="42.85" y="32.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="41.25" x2="48.75" y1="36.8" y2="36.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="41.25" x2="48.75" y1="43.2" y2="43.2" stroke="#FFF8EC" stroke-width="1.4"/><rect x="41.25" y="53.5" width="7.5" height="19" rx="3" fill="#2F6DB5"/><rect x="42.85" y="55.0" width="4.3" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"/><line x1="41.25" x2="48.75" y1="59.8" y2="59.8" stroke="#FFF8EC" stroke-width="1.4"/><line x1="41.25" x2="48.75" y1="66.2" y2="66.2" stroke="#FFF8EC" stroke-width="1.4"/></symbol>
+  <symbol id="t-z1" viewBox="0 0 60 86"><title>東</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="55" text-anchor="middle" font-size="44" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">東</text></symbol>
+  <symbol id="t-z2" viewBox="0 0 60 86"><title>南</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="55" text-anchor="middle" font-size="44" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">南</text></symbol>
+  <symbol id="t-z3" viewBox="0 0 60 86"><title>西</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="55" text-anchor="middle" font-size="44" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">西</text></symbol>
+  <symbol id="t-z4" viewBox="0 0 60 86"><title>北</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="55" text-anchor="middle" font-size="44" font-weight="900" fill="#3A2430" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">北</text></symbol>
+  <symbol id="t-z5" viewBox="0 0 60 86"><title>白</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="10" y="12" width="40" height="56" rx="4" fill="none" stroke="#2F6DB5" stroke-width="3.2"/></symbol>
+  <symbol id="t-z6" viewBox="0 0 60 86"><title>發</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="55" text-anchor="middle" font-size="42" font-weight="900" fill="#2E8B57" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">發</text></symbol>
+  <symbol id="t-z7" viewBox="0 0 60 86"><title>中</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-face)" stroke="#D8CDB9" stroke-width="1.2"/><text x="30" y="55" text-anchor="middle" font-size="46" font-weight="900" fill="#C23B3B" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif">中</text></symbol>
+  <symbol id="t-back" viewBox="0 0 60 86"><title>伏せた牌</title><rect x="0" y="6" width="60" height="80" rx="9" fill="#3E9C78"/><rect x="0" y="6" width="60" height="78" rx="9" fill="#2F7F61"/><rect x="0" y="0" width="60" height="80" rx="9" fill="url(#pai-back)" stroke="#D8CDB9" stroke-width="1.2"/><rect x="8" y="8" width="44" height="64" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"/></symbol>
+  <!-- TILES:END -->
+</svg>
+
+<!-- 開幕。JSが動いていて、動きを減らす設定でないときだけ出る(CSS側で制御)。約3秒で自動的に消える -->
+<div class="opening" aria-hidden="true">
+  <div class="opening__load">
+    <img class="opening__nekko" src="assets/img/nekko-2.webp" alt="">
+    <p class="opening__text">LOADING...</p>
+  </div>
+  <div class="opening__card">
+    <p class="opening__date">2027.1.29 <small>FRI</small></p>
+    <p class="opening__name">ねっ子麻雀大会</p>
+  </div>
+  <div class="opening__wipe">
+    <span>MAHJONG ★ MAHJONG ★ MAHJONG ★ MAHJONG</span>
+    <span>MAHJONG ★ MAHJONG ★ MAHJONG ★ MAHJONG</span>
+    <span>MAHJONG ★ MAHJONG ★ MAHJONG ★ MAHJONG</span>
+    <span>MAHJONG ★ MAHJONG ★ MAHJONG ★ MAHJONG</span>
+    <span>MAHJONG ★ MAHJONG ★ MAHJONG ★ MAHJONG</span>
+    <span>MAHJONG ★ MAHJONG ★ MAHJONG ★ MAHJONG</span>
+  </div>
+</div>
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<!-- 縁から覗くねっ子(飾り) -->
+<div class="edge edge--l" aria-hidden="true">
+  <img src="assets/img/nekko-1.webp" alt=""><img src="assets/img/nekko-3.webp" alt=""><img src="assets/img/nekko-2.webp" alt=""><img src="assets/img/nekko-1.webp" alt=""><img src="assets/img/nekko-3.webp" alt="">
+</div>
+<div class="edge edge--r" aria-hidden="true">
+  <img src="assets/img/nekko-2.webp" alt=""><img src="assets/img/nekko-1.webp" alt=""><img src="assets/img/nekko-3.webp" alt=""><img src="assets/img/nekko-2.webp" alt=""><img src="assets/img/nekko-1.webp" alt="">
+</div>
+
+<!-- 浮遊ボタン: MENU は FV を過ぎてから出る。応募は常に固定 -->
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+  <span class="nav-toggle__bars" aria-hidden="true"></span>
+  <span class="nav-toggle__label">MENU</span>
+</button>
+
+<nav class="site-nav" id="site-nav" aria-label="ページ内ナビゲーション">
+  <ul>
+    <li><a href="#top"><b>TOP</b><span>トップ</span></a></li>
+    <li><a href="#info"><b>INFO</b><span>大会情報</span></a></li>
+    <li><a href="#about"><b>ABOUT</b><span>大会について</span></a></li>
+    <li><a href="#rule"><b>RULE</b><span>麻雀のルール</span></a></li>
+    <li><a href="#flow"><b>FLOW</b><span>当日の流れ</span></a></li>
+    <li><a href="#bracket"><b>TABLE</b><span>トーナメント表</span></a></li>
+    <li class="site-nav__cta"><a href="#entry"><b>ENTRY</b><span>応募する</span></a></li>
+  </ul>
+</nav>
+
+<a class="fab-entry" href="#entry" aria-label="応募のしかたへ">
+  <svg class="fab-entry__ring" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="ring-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+    <text><textPath href="#ring-path">ENTRY ★ 応募はこちら ★ ENTRY ★ 応募はこちら ★</textPath></text>
+  </svg>
+  <span class="fab-entry__face" aria-hidden="true">応募</span>
+</a>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true"><img src="assets/img/keyvisual.webp" alt=""></div>
+    <div class="hero__rays" aria-hidden="true"></div>
+
+    <!-- 舞い落ちる牌と花びら。--x 位置 / --d 開始ずらし / --dur 速さ / --s 大きさ -->
+    <div class="hero__fall" aria-hidden="true">
+      <svg class="fall fall--petal" style="--x:6%;  --d:-3s;  --dur:14s; --s:26px"><use href="#ic-petal"></use></svg>
+      <svg class="fall fall--pai"   style="--x:14%; --d:-9s;  --dur:19s; --s:54px"><use href="#t-z7"></use></svg>
+      <svg class="fall fall--petal" style="--x:22%; --d:-1s;  --dur:16s; --s:20px"><use href="#ic-petal"></use></svg>
+      <svg class="fall fall--star"  style="--x:30%; --d:-7s;  --dur:12s; --s:22px"><use href="#ic-star"></use></svg>
+      <svg class="fall fall--pai"   style="--x:38%; --d:-14s; --dur:21s; --s:46px"><use href="#t-p1"></use></svg>
+      <svg class="fall fall--petal" style="--x:46%; --d:-5s;  --dur:15s; --s:28px"><use href="#ic-petal"></use></svg>
+      <svg class="fall fall--sparkle" style="--x:54%; --d:-11s; --dur:11s; --s:24px"><use href="#ic-sparkle"></use></svg>
+      <svg class="fall fall--pai"   style="--x:62%; --d:-2s;  --dur:18s; --s:50px"><use href="#t-m3"></use></svg>
+      <svg class="fall fall--petal" style="--x:70%; --d:-8s;  --dur:17s; --s:24px"><use href="#ic-petal"></use></svg>
+      <svg class="fall fall--star"  style="--x:78%; --d:-13s; --dur:13s; --s:20px"><use href="#ic-star"></use></svg>
+      <svg class="fall fall--pai"   style="--x:86%; --d:-6s;  --dur:20s; --s:52px"><use href="#t-s1"></use></svg>
+      <svg class="fall fall--petal" style="--x:93%; --d:-10s; --dur:14s; --s:30px"><use href="#ic-petal"></use></svg>
+    </div>
+
+    <!-- 下の縁を左右に駆けるねっ子 -->
+    <div class="hero__runners" aria-hidden="true">
+      <img class="runner runner--l" src="assets/img/nekko-1.webp" alt="">
+      <img class="runner runner--r" src="assets/img/nekko-3.webp" alt="">
+    </div>
+
+    <div class="hero__inner">
+      <!-- EDIT: 主催サーバー名 -->
+      <p class="hero__host"><span>ねっこ集会所 presents</span></p>
+      <h1 class="hero__title" aria-label="ねっ子麻雀大会">
+        <!-- EDIT: 大会名 -->
+        <span class="hero__sub" aria-hidden="true">ねっ子</span>
+        <span class="hero__main" data-split aria-hidden="true">麻雀大会</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- 背景画像の下に置く部分。キャッチコピー・日時・カウントダウン・応募ボタン。
+       画像の上に載せると人物の顔に重なるため、画像の外(クリーム地)に出している -->
+  <div class="hero-lower">
+    <!-- EDIT: キャッチコピー -->
+    <p class="hero__catch">その配牌、咲かせにいこう。</p>
+
+    <!-- EDIT: 開催日時。下のカウントダウンの data-deadline とも揃えてください -->
+    <p class="hero__when">
+      <span class="hero__day">1<i>/</i>29</span>
+      <span class="hero__detail"><b>FRI 20:00 START</b>Discord「ねっこ集会所」</span>
+    </p>
+
+    <!-- カウントダウン（JSが有効なときだけ表示。日時はHTML側にも書いてあります） -->
+    <div class="countdown" hidden data-deadline="2027-01-29T20:00:00+09:00">
+      <span class="countdown__label">開催まであと</span>
+      <span class="countdown__cell"><b data-unit="days">--</b><i>日</i></span>
+      <span class="countdown__cell"><b data-unit="hours">--</b><i>時間</i></span>
+      <span class="countdown__cell"><b data-unit="minutes">--</b><i>分</i></span>
+    </div>
+
+    <p class="hero__cta">
+      <a class="btn btn--primary" href="#entry">応募する</a>
+      <a class="btn btn--ghost" href="#info">大会情報を見る</a>
+    </p>
+  </div>
+
+  <!-- ============ INFO ============ -->
+  <section class="section section--info reveal" id="info">
+    <div class="wrap">
+      <h2 class="sec-title rv"><span class="sec-title__en" data-split>INFO</span><span class="sec-title__ja">大会情報</span></h2>
+
+      <!-- チケットの見立て。左が本券、右が半券 -->
+      <div class="ticket rv">
+        <dl class="ticket__main">
+          <div class="ticket__date">
+            <dt>日時</dt>
+            <!-- EDIT: 開催日時 -->
+            <dd><span class="ticket__big">1/29</span><span class="ticket__sub">2027 FRI 20:00 START<br>所要はおよそ2時間</span></dd>
+          </div>
+          <div>
+            <dt>会場</dt>
+            <!-- EDIT: 会場 -->
+            <dd><strong>Discord</strong>ねっこ集会所のイベントルーム</dd>
+          </div>
+          <div>
+            <dt>方式</dt>
+            <!-- EDIT: 大会方式 -->
+            <dd><strong>4人卓・勝ち上がり</strong>卓分けは運営が抽選</dd>
+          </div>
+        </dl>
+        <div class="ticket__stub">
+          <p class="ticket__stub-label">応募締切</p>
+          <!-- EDIT: 応募締切 -->
+          <p class="ticket__stub-date">1/22</p>
+          <p class="ticket__stub-time">FRI 23:59</p>
+          <a class="btn btn--primary btn--sm" href="#entry">応募する</a>
+        </div>
+      </div>
+
+      <!-- EDIT: 開催スケジュール(docs/schedule.md より)。仮の予定なので、決まったら書き換えてください -->
+      <div class="schedule rv">
+        <h3 class="schedule__title">開催スケジュール<small>※仮の予定です</small></h3>
+        <ol class="schedule__list">
+          <li><time datetime="2026-12-18">12/18<small>金</small></time><span>告知</span></li>
+          <li><time datetime="2027-01-22">1/22<small>金</small></time><span>参加申し込み締切</span></li>
+          <li><time datetime="2027-01-28">1/28<small>木</small></time><span>麻雀初心者講習<small>希望者がいれば開催</small></span></li>
+          <li class="is-main"><time datetime="2027-01-29">1/29<small>金</small></time><span>大会当日</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流れる帯 -->
+  <div class="band" aria-hidden="true">
+    <div class="band__track">
+      <span>NEKKO MAHJONG CUP ★ 2027.01.29 FRI 20:00 ★ ENTRY OPEN ★ </span>
+      <span>NEKKO MAHJONG CUP ★ 2027.01.29 FRI 20:00 ★ ENTRY OPEN ★ </span>
+      <span>NEKKO MAHJONG CUP ★ 2027.01.29 FRI 20:00 ★ ENTRY OPEN ★ </span>
+      <span>NEKKO MAHJONG CUP ★ 2027.01.29 FRI 20:00 ★ ENTRY OPEN ★ </span>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section--about reveal" id="about" data-ghost="MAHJONG MAHJONG MAHJONG MAHJONG">
+    <div class="wrap">
+      <h2 class="sec-title rv"><span class="sec-title__en" data-split>ABOUT</span><span class="sec-title__ja">大会について</span></h2>
+
+      <div class="about">
+        <div class="about__card rv">
+          <!-- EDIT: 大会概要の本文 -->
+          <p class="about__lead">麻雀を、ねっこのみんなで囲む大会です。</p>
+          <p>4人卓の勝ち上がりトーナメントで行います。トーナメント表の段数と勝ち抜け順位は、参加人数によって変わります。どの卓に入るかは<strong>運営が事前に抽選で決めます</strong>ので、当日は案内された部屋に入るだけで大丈夫です。</p>
+          <p>ルールは下の「RULE」で、あがりの基本の形だけ予習しておくと、当日そのまま座れます。くわしく知りたい人向けの資料も用意しています。観戦だけの参加も歓迎です。</p>
+          <p class="about__portrait" data-img-slot hidden>
+            <img src="assets/img/nene.webp" alt="">
+          </p>
+        </div>
+
+        <dl class="facts rv">
+          <div>
+            <dt>開催日時</dt>
+            <!-- EDIT: 開催日時（ヒーローと揃えてください） -->
+            <dd><strong>2027年1月29日（金）20:00</strong>所要はだいたい2時間くらい</dd>
+          </div>
+          <div>
+            <dt>会場</dt>
+            <!-- EDIT: 会場 -->
+            <dd>Discord「ねっこ集会所」<br>イベントルームに集合 → 卓ごとのVCへ</dd>
+          </div>
+          <div>
+            <dt>大会方式</dt>
+            <!-- EDIT: 大会方式 -->
+            <dd>4人卓の勝ち上がりトーナメント<br>段数・勝ち抜け順位は参加人数で変動<br>（CPUは勝ち上がりません）</dd>
+          </div>
+          <div>
+            <dt>参加資格</dt>
+            <!-- EDIT: 参加資格 -->
+            <dd>ねっこ集会所のメンバー</dd>
+          </div>
+          <div>
+            <dt>表彰</dt>
+            <!-- EDIT: 表彰 -->
+            <!-- ねねち賞は検討中のため伏せています。復活させるときは次の行に戻してください：
+            <dd>優勝者／最高得点者／ねねち賞<br>受賞者にロールを付与します</dd>
+            -->
+            <dd>優勝者／最高得点者<br>受賞者にロールを付与します</dd>
+          </div>
+          <div>
+            <dt>主催</dt>
+            <!-- EDIT: 主催者名 -->
+            <dd>どこばか</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RULE ============ -->
+  <section class="section section--rule reveal" id="rule">
+    <div class="wrap">
+      <h2 class="sec-title rv"><span class="sec-title__en" data-split>RULE</span><span class="sec-title__ja">麻雀のルール</span></h2>
+      <p class="section__lead rv">山から1枚引いたら、1枚捨てる。これをくり返して、手元の牌を決まった形にそろえれば「あがり」です。まずは下の形だけ覚えておけば、当日そのまま座れます。</p>
+
+      <h3 class="rule__subtitle rv"><span>あがりの形</span></h3>
+      <div class="agari rv">
+        <div class="agari__hand"><div class="agari__set"><div class="agari__tiles"><svg class="pai" aria-hidden="true"><use href="#t-m1"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-m2"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-m3"></use></svg></div><span class="agari__name">順子</span></div><div class="agari__set"><div class="agari__tiles"><svg class="pai" aria-hidden="true"><use href="#t-p4"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-p5"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-p6"></use></svg></div><span class="agari__name">順子</span></div><div class="agari__set"><div class="agari__tiles"><svg class="pai" aria-hidden="true"><use href="#t-s7"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-s8"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-s9"></use></svg></div><span class="agari__name">順子</span></div><div class="agari__set"><div class="agari__tiles"><svg class="pai" aria-hidden="true"><use href="#t-z6"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-z6"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-z6"></use></svg></div><span class="agari__name">刻子</span></div><div class="agari__set"><div class="agari__tiles"><svg class="pai" aria-hidden="true"><use href="#t-z7"></use></svg><svg class="pai" aria-hidden="true"><use href="#t-z7"></use></svg></div><span class="agari__name">雀頭</span></div></div>
+        <p class="agari__note">数字が続く3枚（順子）か、同じ牌3枚（刻子）を<strong>4つ</strong>。それに同じ牌2枚（雀頭）を<strong>1つ</strong>。合わせて14枚がそろうと「あがり」です。</p>
+      </div>
+
+      <!-- 麻雀の説明はここまでに留め、くわしくは資料へ飛ばす -->
+      <div class="guide rv">
+        <div class="guide__text">
+          <p class="guide__lead">役・鳴き・点数のことは、資料にまとめました。</p>
+          <p>牌の種類、初心者が覚えておくといい役、ポン・チー、雀魂でのルームの作り方まで載っています。1/28（木）には、希望者がいれば初心者講習も開きます。</p>
+        </div>
+        <!-- EDIT: 初心者向け資料のURL(Googleドライブ) -->
+        <a class="btn btn--primary" href="https://drive.google.com/file/d/1F1GIzbtk6V5Je8wKM_t22fT5ItzdxJiz/view" target="_blank" rel="noopener noreferrer">初心者向けの資料を開く</a>
+      </div>
+
+      <h3 class="rule__subtitle rv"><span>この大会のルール</span></h3>
+      <dl class="rules rv">
+        <!-- EDIT: 大会独自ルール（項目を増減してもレイアウトは崩れません） -->
+        <div>
+          <dt>勝ち上がり方式</dt>
+          <dd>4人卓で対局し、上位が次の卓へ進みます。トーナメント表の段数と勝ち抜け順位は参加人数によって変わるため、当日発表します。</dd>
+        </div>
+        <!-- EDIT(仮置き): 東風戦か半荘か、持ち点、赤ドラの有無など、対局の取り決めは主催者が決めて書き換えてください。 -->
+        <div>
+          <dt>対局の取り決め</dt>
+          <dd>東風戦か半荘か、持ち点、赤ドラの有無といった細かい取り決めは、<strong>決まり次第このページに載せます。</strong></dd>
+        </div>
+        <div>
+          <dt>最高得点者</dt>
+          <dd>ゲーム終了時の点数が最も高かった人を表彰します。集計のため、<strong>各卓の結果はスクリーンショットを撮って運営に送ってください。</strong>同卓の1人ぶんで十分です。撮り逃したときは、<strong>点数を自己申告してもらえれば集計できます。</strong></dd>
+        </div>
+        <!-- EDIT(仮置き): 旧ページの運用をそのまま引き継いだ文言です。麻雀でも同じ運用か確認してください。 -->
+        <div>
+          <dt>人数が半端なとき</dt>
+          <dd>4人に満たない卓は、<strong>空いた席にCPUが入ります。</strong>人数合わせはしないので、その卓はCPUを交えて対局してください。</dd>
+        </div>
+        <div>
+          <dt>CPUが上位に入ったら</dt>
+          <dd>CPUは勝ち上がりません。<strong>CPUが上位に入った場合は、その下の順位の人が繰り上がって次の卓へ進みます。</strong>CPUに負けても、まだ望みはあります。</dd>
+        </div>
+        <div>
+          <dt>卓分けは抽選</dt>
+          <dd>どの卓に入るかは運営が事前に抽選で決めます。当日は案内された卓に入るだけです。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ FLOW ============ -->
+  <section class="section section--flow reveal" id="flow">
+    <div class="wrap">
+      <h2 class="sec-title rv"><span class="sec-title__en" data-split>FLOW</span><span class="sec-title__ja">当日の流れ</span></h2>
+      <p class="section__lead rv">集合してから解散までの流れです。卓分けは事前に決まっているので、当日は案内どおりに動くだけで大丈夫です。</p>
+
+      <ol class="setlist">
+        <!-- EDIT: 当日の流れ -->
+        <li class="rv">
+          <span class="setlist__num">01</span>
+          <div><h3>イベントルームに集合</h3>
+          <p>開始時刻までにDiscordのイベントルームへ。ここで卓分けと、入る部屋・VCの案内をします。</p></div>
+        </li>
+        <li class="rv">
+          <span class="setlist__num">02</span>
+          <div><h3>ルームを立てて4人そろう</h3>
+          <p>各卓で<strong>1人がルームを作成</strong>し、残りの3人がそこへ入ります。卓ごとに用意されたVCに、同卓の4人で集まってください。</p></div>
+        </li>
+        <li class="rv">
+          <span class="setlist__num">03</span>
+          <div><h3>対局する</h3>
+          <p>見学したい人のために、<strong>画面共有ができる人は共有してください。</strong>観戦だけの参加も歓迎です。</p></div>
+        </li>
+        <li class="rv">
+          <span class="setlist__num">04</span>
+          <div><h3>結果を送る</h3>
+          <p>対局が終わったら<strong>最終結果の画面のスクリーンショットを撮って運営に送ってください。</strong>最高得点者の集計に使います。撮り逃したときは点数の自己申告で大丈夫です。送り先は当日案内します。</p></div>
+        </li>
+        <li class="rv">
+          <span class="setlist__num">05</span>
+          <div><h3>戻って歓談 / 観戦</h3>
+          <p>イベントルームに戻って歓談するか、他の卓のVCへ移動して観戦してください。</p></div>
+        </li>
+        <li class="rv">
+          <span class="setlist__num">06</span>
+          <div><h3>結果発表・解散</h3>
+          <!-- ねねち賞は検討中のため伏せています。復活させるときは次の行に戻してください：
+          <p>全卓が終わったらイベントルームで結果発表です。優勝者・最高得点者・ねねち賞を発表し、<strong>受賞者にはロールを付与します。</strong>そのあと解散になります。</p>
+          -->
+          <p>全卓が終わったらイベントルームで結果発表です。優勝者・最高得点者を発表し、<strong>受賞者にはロールを付与します。</strong>そのあと解散になります。</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ BRACKET ============ -->
+  <section class="section section--bracket reveal" id="bracket" data-ghost="TABLE TABLE TABLE TABLE">
+    <div class="wrap">
+      <h2 class="sec-title rv"><span class="sec-title__en" data-split>TABLE</span><span class="sec-title__ja">トーナメント表</span></h2>
+      <!-- EDIT: トーナメント表の前置き -->
+      <p class="section__lead rv">卓分けは当日、イベントルームで発表します。ここに出るので、自分がどの卓かはこのページで確認できます。勝ち上がりも対局が終わるたびに更新します。</p>
+
+      <!-- EDIT: トーナメント表のスプレッドシートID
+           Googleスプレッドシートの URL の /d/ と /edit の間にある長い文字列です。
+             https://docs.google.com/spreadsheets/d/【ここ】/edit
+           空のままなら、下の「当日をお楽しみに」が出たままになります。 -->
+      <div class="bracket rv" data-sheet="1VeqSIWl6JMTMYc4wj1md6aqxQi27ZRZuN6nxw1JXEPI" data-sheet-name="トーナメント表">
+        <!-- ここから下は、スプレッドシートが読めたら script.js が差し替えます。
+             読めないとき（未設定・非公開・JSが動かない）はこのまま残ります。 -->
+        <!-- BRACKET:START -->
+        <p class="bracket__empty">当日をお楽しみに。ここに卓分けが出ます。</p>
+        <!-- BRACKET:END -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENTRY ============ -->
+  <section class="section section--entry reveal" id="entry">
+    <div class="wrap">
+      <h2 class="sec-title rv"><span class="sec-title__en" data-split>ENTRY</span><span class="sec-title__ja">参加のしかた</span></h2>
+      <p class="section__lead rv">応募はGoogleフォームから。締切までに送信してください。</p>
+
+      <ol class="entry__steps">
+        <!-- EDIT: エントリー手順 -->
+        <li class="rv">
+          <h3>Googleフォームを開く</h3>
+          <p>下のボタンから応募フォームへ。ねっこ集会所のメンバーであれば、どなたでも応募できます。</p>
+        </li>
+        <li class="rv">
+          <h3>名前などを入力する</h3>
+          <!-- EDIT(仮置き): 応募フォーム(Google)の項目は私が変更できません。旧ゲームの項目が残っていないか確認してください。 -->
+          <p>フォームの案内に従って、名前などを入力して送信します。入力した内容は卓分けに使います。</p>
+        </li>
+        <li class="rv">
+          <h3>卓分けの発表を待つ</h3>
+          <p>応募が締め切られたら、運営が抽選で卓分けをします。当日イベントルームで案内するので、それまでは何もしなくて大丈夫です。</p>
+        </li>
+      </ol>
+
+      <div class="entry__cta rv">
+        <!-- EDIT: ここをGoogleフォームのURLに差し替えてください -->
+        <a class="btn btn--cta" href="https://docs.google.com/forms/d/1JwZBkbLWYVfZfoZnBnOH2vhJnd6PvGArwMwSDsZ09xo/viewform" target="_blank" rel="noopener noreferrer">応募フォームを開く</a>
+        <!-- EDIT: 応募締切 -->
+        <p class="entry__deadline">応募締切：2027年1月22日（金）23:59 ／ 開催：1月29日（金）20:00</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="site-footer__mark">
+      <img class="site-footer__nekko" src="assets/img/nekko-1.webp" alt="" loading="lazy">
+      <img class="site-footer__nekko" src="assets/img/nekko-2.webp" alt="" loading="lazy">
+      <img class="site-footer__nekko" src="assets/img/nekko-3.webp" alt="" loading="lazy">
+    </p>
+    <p class="site-footer__note">
+      本サイトはファン有志による非公式の企画ページです。カバー株式会社および hololive production、ホロライブドリームス運営とは一切関係ありません。
+      <a href="https://hololivepro.com/terms/" target="_blank" rel="noopener noreferrer">ホロライブプロダクション二次創作ガイドライン</a>に沿って、非営利で運営しています。
+      ねっ子のイラストは友人による手描きです。それ以外のイラストは生成AIによる二次創作で、公式素材は使用していません。
+    </p>
+    <!-- EDIT: 問い合わせ先。Discordのプロフィールは https://discord.com/users/<ユーザーID> で開けます。
+         主催者側の「サーバーメンバーからのダイレクトメッセージを許可する」がオンでないと、
+         フレンド以外からは送れない点に注意してください。 -->
+    <p class="site-footer__contact">
+      お問い合わせ：<a href="https://discord.com/users/1120686232196874251" target="_blank" rel="noopener noreferrer">主催者へDiscordのDM</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/script.js" defer></script>
+</body>
+</html>
