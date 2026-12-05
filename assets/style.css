@@ -239,19 +239,19 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
   /* 画像だけの箱。題字・キャッチ・日時・ボタンは画像の外(.hero-lower)に出す。
-     高さは「画面 − 題字の高さ(約400px)」にして、最初の画面で題字まで見えるようにする。
-     画像は引き伸ばさない(ぼやけるため)。 */
-  min-height: max(320px, calc(100svh - 400px));
+     箱を画像と同じ比率(2016×1152)にして、どの画面幅・拡大率でも画像の上から下まで切らずに見せる。
+     (画面の高さで決めると、比率が合わないときに cover で上下が切れ、下が最大4割見えなくなっていた) */
+  aspect-ratio: 2016 / 1152;
   background: linear-gradient(180deg, #8ED9F8 0%, var(--sun) 100%);
 }
-/* 画像は 2016×1152。窓を埋めるための拡大(cover)がほぼ等倍以下になる大きさにしてある。
-   ぼやけるので、むやみに寄せない(寄る動きは 1.03 倍まで)。 */
+/* 画像は 2016×1152。ぼやけるので、むやみに寄せない(寄る動きは 1.03 倍まで)。 */
 .hero__bg { position: absolute; inset: 0; z-index: -3; }
-.hero__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero__bg img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .js .hero__bg img { animation: kenburns 26s ease-in-out infinite; }
 @keyframes kenburns { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 .hero::after {                    /* 下端をクリームに溶かして INFO につなぐ */
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: -1; height: min(30svh, 260px);
+  /* 高さは画像に対する割合。画面の高さで決めると、画像が小さい画面ほど下の大半がぼかしに埋もれる */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: -1; height: 14%;
   background: linear-gradient(180deg, rgba(255, 248, 230, 0), var(--cream) 92%);
 }
 .hero__rays {                     /* 画像の下端(題字のある側)から放たれてゆっくり回る光の筋 */
@@ -313,12 +313,15 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 @keyframes run-l { from { translate: 10vw 0; } to { translate: -110vw 0; } }
 @keyframes bob { 50% { transform: translateY(-14px) rotate(6deg); } }
 
-.hero__inner { position: relative; z-index: 3; width: min(100%, 980px); margin-inline: auto; }
+/* 題字は「麻雀大会」の上下の真ん中が画像の下の境目に来るよう、文字の高さ(--t × 行の高さ1.05)の半分と
+   .hero-lower の上の余白(10px)だけ引き上げる。presents・ねっ子(.hero__above)は流れから外して、その真上に載せる */
+.hero__inner { --t: clamp(4.6rem, 17vw, 13rem); position: relative; z-index: 3; width: min(100%, 980px); margin: calc(var(--t) * -.525 - 10px) auto 0; }
+.hero__above { position: absolute; left: 0; right: 0; bottom: 100%; }
 .hero__host { margin: 0 0 14px; }
 .hero__host span { display: inline-block; padding: 4px 22px; font-weight: 900; font-size: .95rem; letter-spacing: .14em; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ink); }
 .hero__title { margin: 0; }
 .hero__sub { display: inline-block; margin-bottom: 4px; padding: 4px 28px; font-family: var(--font-body); font-weight: 900; font-size: clamp(1.2rem, 3.4vw, 1.9rem); letter-spacing: .2em; background: var(--pink); border: 4px solid var(--ink); border-radius: 999px; box-shadow: 0 5px 0 var(--ink); transform: rotate(-3deg); }
-.hero__main { display: block; font-size: clamp(4.6rem, 17vw, 13rem); line-height: 1.05; letter-spacing: .02em; }
+.hero__main { display: block; font-size: var(--t); line-height: 1.05; letter-spacing: .02em; }
 
 /* 文字ごとの飾り(JS が .ch に分ける)。縁取り+ずらした影のステッカー調 */
 .hero__main, .sec-title__en {
@@ -705,8 +708,13 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   .schedule__list span { font-size: .9rem; }
   .schedule__list span small { font-size: .72rem; }
   .guide .btn { width: 100%; padding-inline: 16px; text-align: center; }
-  .hero__bg img { object-position: 50% 18%; }
-  .hero__main { font-size: clamp(3.4rem, 19vw, 7rem); white-space: nowrap; }   /* 4文字を1行に収める(縁取りの分も見込む) */
+  .hero__inner { --t: clamp(3.4rem, 19vw, 7rem); }
+  /* スマホでは画像の高さが 200px ほどしかないので、presents と ねっ子 を横に並べて小さくし、画像を覆う高さを抑える */
+  .hero__above { display: flex; align-items: center; justify-content: center; gap: 10px; padding-bottom: 2px; }
+  .hero__host { margin: 0; }
+  .hero__host span { padding: 2px 12px; font-size: .72rem; letter-spacing: .06em; }
+  .hero__sub { margin: 0; padding: 2px 16px; font-size: 1.05rem; border-width: 3px; box-shadow: 0 3px 0 var(--ink); }
+  .hero__main { white-space: nowrap; }   /* 4文字を1行に収める(縁取りの分も見込む) */
   .hero__cta .btn { flex: 1 1 auto; text-align: center; padding-inline: 20px; white-space: nowrap; }
   .fall:nth-child(2n) { display: none; }
   .fab-entry { width: 98px; height: 98px; right: 10px; bottom: 10px; border-width: 4px; }

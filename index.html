@@ -178,14 +178,17 @@
   </section>
 
   <!-- 背景画像の下に置く部分。題字・キャッチコピー・日時・カウントダウン・応募ボタン。
-       画像の上に載せると人物の顔に重なるため、画像の外(クリーム地)に出している -->
+       画像の上に載せると人物の顔に重なるため、画像の外(クリーム地)に出している。
+       題字「麻雀大会」だけは、上下の真ん中が画像の下の境目に来るよう引き上げる(presents・ねっ子はその上に載る) -->
   <div class="hero-lower">
     <div class="hero__inner">
-      <!-- EDIT: 主催サーバー名 -->
-      <p class="hero__host"><span>ねっこ集会所 presents</span></p>
-      <h1 class="hero__title" aria-label="ねっ子麻雀大会">
-        <!-- EDIT: 大会名 -->
+      <div class="hero__above">
+        <!-- EDIT: 主催サーバー名 -->
+        <p class="hero__host"><span>ねっこ集会所 presents</span></p>
+        <!-- EDIT: 大会名(下の h1 の aria-label と揃えてください) -->
         <span class="hero__sub" aria-hidden="true">ねっ子</span>
+      </div>
+      <h1 class="hero__title" aria-label="ねっ子麻雀大会">
         <span class="hero__main" data-split aria-hidden="true">麻雀大会</span>
       </h1>
     </div>
