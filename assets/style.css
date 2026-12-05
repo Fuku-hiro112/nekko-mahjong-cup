@@ -238,13 +238,11 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 /* ---------- 6. ヒーロー ---------- */
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
-  /* 高さは「画面 − 下に出す部分(約260px)」。キャッチ・日時・ボタンは画像の外(.hero-lower)に出すので、
-     最初の画面でも、その上端が見える。画像は引き伸ばさない(ぼやけるため)。 */
-  min-height: max(480px, calc(100svh - 260px)); display: flex; align-items: flex-end; justify-content: center;
-  /* 題字は画像の下寄りに置く。下の余白は、駆けるねっ子が題字の下を通れる高さ */
-  padding: 120px 20px clamp(72px, 11svh, 110px);
+  /* 画像だけの箱。題字・キャッチ・日時・ボタンは画像の外(.hero-lower)に出す。
+     高さは「画面 − 題字の高さ(約400px)」にして、最初の画面で題字まで見えるようにする。
+     画像は引き伸ばさない(ぼやけるため)。 */
+  min-height: max(320px, calc(100svh - 400px));
   background: linear-gradient(180deg, #8ED9F8 0%, var(--sun) 100%);
-  text-align: center;
 }
 /* 画像は 2016×1152。窓を埋めるための拡大(cover)がほぼ等倍以下になる大きさにしてある。
    ぼやけるので、むやみに寄せない(寄る動きは 1.03 倍まで)。 */
@@ -256,8 +254,8 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: -1; height: min(30svh, 260px);
   background: linear-gradient(180deg, rgba(255, 248, 230, 0), var(--cream) 92%);
 }
-.hero__rays {                     /* 題字の背後でゆっくり回る光の筋 */
-  position: absolute; left: 50%; top: 58%; z-index: -2; width: 190vmax; height: 190vmax; translate: -50% -50%;
+.hero__rays {                     /* 画像の下端(題字のある側)から放たれてゆっくり回る光の筋 */
+  position: absolute; left: 50%; top: 100%; z-index: -2; width: 190vmax; height: 190vmax; translate: -50% -50%;
   background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .38) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 15deg);
   mask-image: radial-gradient(closest-side, #000 8%, transparent 62%);
   -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent 62%);
@@ -294,13 +292,14 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   100% { transform: translate(14px, 114svh) rotate(-10deg); opacity: 0; }
 }
 
-/* 背景画像の下に出す部分(キャッチ・日時・カウントダウン・応募ボタン)。クリーム地で、画像から続く */
+/* 背景画像の下に出す部分(題字・キャッチ・日時・カウントダウン・応募ボタン)。クリーム地で、画像から続く。
+   題字(.hero__inner)はその子が個別にせり上がるので、箱自体は動かさない */
 .hero-lower { position: relative; z-index: 3; padding: 10px 20px 8px; text-align: center; background: var(--cream); }
-.js .hero-lower > * { animation: rise .8s var(--bounce) both; }
-.js .hero-lower > :nth-child(1) { animation-delay: 2.95s; }
-.js .hero-lower > :nth-child(2) { animation-delay: 3.05s; }
-.js .hero-lower > :nth-child(3) { animation-delay: 3.15s; }
-.js .hero-lower > :nth-child(4) { animation-delay: 3.25s; }
+.js .hero-lower > :not(.hero__inner) { animation: rise .8s var(--bounce) both; }
+.js .hero-lower > :nth-child(2) { animation-delay: 2.95s; }
+.js .hero-lower > :nth-child(3) { animation-delay: 3.05s; }
+.js .hero-lower > :nth-child(4) { animation-delay: 3.15s; }
+.js .hero-lower > :nth-child(5) { animation-delay: 3.25s; }
 
 /* 高さは「画像の高さ(56px×568/360 ≒ 88px)+跳ねる分(14px)+傾き」より大きく取る。
    画面の端まで駆けさせるため、横は隠したまま(overflow-x)、縦は切らない。 */
@@ -314,7 +313,7 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 @keyframes run-l { from { translate: 10vw 0; } to { translate: -110vw 0; } }
 @keyframes bob { 50% { transform: translateY(-14px) rotate(6deg); } }
 
-.hero__inner { position: relative; z-index: 3; width: min(100%, 980px); }
+.hero__inner { position: relative; z-index: 3; width: min(100%, 980px); margin-inline: auto; }
 .hero__host { margin: 0 0 14px; }
 .hero__host span { display: inline-block; padding: 4px 22px; font-weight: 900; font-size: .95rem; letter-spacing: .14em; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ink); }
 .hero__title { margin: 0; }
@@ -361,7 +360,7 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 /* ---------- 7. INFO・帯 ---------- */
 /* .section(下で定義)の padding-top:120px に負けないよう、クラスを重ねて指定する。
    応募ボタンと、大見出し INFO の間を、詰めすぎない程度に空ける。 */
-.section.section--info { background: var(--cream); padding-top: 72px; }
+.section.section--info { background: var(--cream); padding-top: 40px; }
 .section--info::before {                              /* 上辺の雲(波形) */
   content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 24px; z-index: 2;
   background: radial-gradient(circle at 50% 100%, var(--cream) 0 13px, transparent 13.5px) repeat-x;
@@ -481,6 +480,9 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .section--flow { --prev: #A8E4FA; }
 .section--bracket { --prev: #FFE9C4; }
 .section--entry { --prev: var(--mint-soft); }
+/* TABLE(トーナメント表)を伏せている間は FLOW の直後が ENTRY になるので、境目の波を FLOW の終わりの色にする。
+   TABLE を戻すと FLOW と ENTRY が隣り合わなくなり、この指定は効かなくなる */
+.section--flow + .section--entry { --prev: #FFE9C4; }
 
 .rule__subtitle { margin: 72px 0 26px; }
 .rule__subtitle span { display: inline-block; padding: 6px 28px; font-weight: 900; font-size: 1.25rem; letter-spacing: .08em; color: var(--white); background: var(--ink); border-radius: 999px; transform: rotate(-1.5deg); font-family: var(--font-body); }
@@ -600,7 +602,15 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .bracket__empty { padding: 36px 20px; text-align: center; font-weight: 900; background: rgba(255, 255, 255, .75); border: 4px dashed var(--ink); border-radius: 32px; }
 
 /* ---------- 13. ENTRY ---------- */
-.section--entry { background: linear-gradient(180deg, var(--mint-soft) 0%, var(--orange) 55%, var(--pink) 100%); }
+/* 雀卓の壁紙(nene-wallpaper.webp)を、クリーム(--cream と同じ色)を 70% 重ねて薄めて敷く。
+   濃さは rgba の最後の値。下げると絵が濃くなるが、0.5 あたりで見出し下の文が明かりの部分に溶け始める。
+   スマホでは縦に長いので、絵は中央が拡大されて模様のように見える */
+.section--entry {
+  background:
+    linear-gradient(rgba(255, 248, 230, .7), rgba(255, 248, 230, .7)),
+    url("img/nene-wallpaper.webp") center / cover no-repeat,
+    var(--cream);
+}
 .entry__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0 0 54px; counter-reset: step; }
 .entry__steps li { counter-increment: step; padding: 24px 26px 24px; background: var(--white); border: 5px solid var(--ink); border-radius: 30px; box-shadow: 0 8px 0 var(--ink); }
 .entry__steps h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 1.2rem; }
@@ -608,6 +618,28 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .entry__steps p { margin: 0; font-size: .92rem; }
 .entry__cta { text-align: center; }
 .entry__deadline { display: inline-block; margin: 30px 0 0; padding: 6px 24px; font-weight: 900; font-size: .92rem; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; }
+
+/* 応募ボタンの周りを回る点線。ボタンは光の筋のため overflow:hidden なので、外側の包みに SVG で描く。
+   rect の位置・大きさ・角の丸み(高さの半分)は script.js §7 がボタンに合わせて入れる。
+   pathLength=100 に対して 1周 40個(2.5刻み)の点にしてあり、継ぎ目が出ない */
+.cta-ring { position: relative; display: inline-block; vertical-align: middle; margin: 14px; }   /* 輪(14px 外側)が締切の札に重ならないだけ空ける */
+.cta-ring__line { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); overflow: visible; pointer-events: none; }
+.cta-ring__line rect { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1.1 1.4; }
+.js .cta-ring__line rect { animation: ring-run 14s linear infinite; }
+@keyframes ring-run { to { stroke-dashoffset: -100; } }
+
+/* ツモと打牌。セクションの下の縁(壁紙の卓のあたり)に13枚の手牌を並べ、script.js §7 が約3秒ごとに
+   右端へ1枚ツモって(.is-drawn)、どれか1枚を捨てる(.is-discarded: 持ち上げてから手前へ落ち、幅を詰める) */
+.section--entry { padding-bottom: 150px; }
+.tsumo { --tile: 40px; --tile-gap: 4px; position: absolute; left: 50%; bottom: 26px; z-index: 1; display: flex; align-items: flex-end; gap: var(--tile-gap); translate: -50% 0; pointer-events: none; }
+.tsumo .pai { width: var(--tile); }
+.tsumo .is-drawn { animation: tsumo-in .45s var(--ease) both; }
+.tsumo .is-discarded { animation: tsumo-out .6s ease-in forwards; }
+@keyframes tsumo-in { from { opacity: 0; transform: translate(48px, -18px) rotate(10deg); } }
+@keyframes tsumo-out {
+  30%  { transform: translateY(-16px); opacity: 1; width: var(--tile); margin-left: 0; }
+  100% { transform: translateY(34px) rotate(-14deg); opacity: 0; width: 0; margin-left: calc(var(--tile-gap) * -1); }
+}
 
 /* ---------- 14. フッター ---------- */
 .site-footer { position: relative; padding: 64px 0 120px; background: var(--ink); color: var(--white); font-size: .84rem; text-align: center; }
@@ -636,7 +668,8 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .anim .reveal .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--bounce); transition-delay: calc(var(--d, 0) * 90ms); }
 .anim .reveal.is-visible .rv { opacity: 1; transform: none; }
 .anim .reveal .sec-title__en .ch { opacity: 0; }
-.anim .reveal.is-visible .sec-title__en .ch { animation: letter-in .7s var(--bounce) calc(var(--i) * .07s + .1s) both; }
+/* opacity:1 を明示する。letter-in は from しか無いので、終点は要素自身の値になる(無いと上の 0 に戻って見えなくなる) */
+.anim .reveal.is-visible .sec-title__en .ch { opacity: 1; animation: letter-in .7s var(--bounce) calc(var(--i) * .07s + .1s) both; }
 @keyframes letter-in { from { opacity: 0; transform: translateY(.5em) scale(.6) rotate(-12deg); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-28px) scale(.8); } }
 .anim .reveal.is-visible .agari__set { animation: pop-in .6s var(--bounce) both; }
@@ -645,6 +678,12 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .anim .reveal.is-visible .agari__set:nth-child(3) { animation-delay: .75s; }
 .anim .reveal.is-visible .agari__set:nth-child(4) { animation-delay: .95s; }
 .anim .reveal.is-visible .agari__set:nth-child(5) { animation-delay: 1.15s; }
+/* 参加のしかた: 手順カードを 1→2→3 の順に落とし、3枚目が着地してから応募ボタンが「ぷるっ」と震える */
+.anim .reveal.is-visible .entry__steps li { animation: pop-in .6s var(--bounce) both; }
+.anim .reveal.is-visible .entry__steps li:nth-child(1) { animation-delay: .2s; }
+.anim .reveal.is-visible .entry__steps li:nth-child(2) { animation-delay: .45s; }
+.anim .reveal.is-visible .entry__steps li:nth-child(3) { animation-delay: .7s; }
+.entry__cta .btn { --btn-t0: 1.3s; }
 
 /* ---------- 17. レスポンシブ ---------- */
 @media (max-width: 1100px) {
@@ -666,9 +705,8 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   .schedule__list span { font-size: .9rem; }
   .schedule__list span small { font-size: .72rem; }
   .guide .btn { width: 100%; padding-inline: 16px; text-align: center; }
-  .hero { padding: 96px 16px 72px; }
   .hero__bg img { object-position: 50% 18%; }
-  .hero__main { font-size: clamp(4rem, 22vw, 7rem); }
+  .hero__main { font-size: clamp(3.4rem, 19vw, 7rem); white-space: nowrap; }   /* 4文字を1行に収める(縁取りの分も見込む) */
   .hero__cta .btn { flex: 1 1 auto; text-align: center; padding-inline: 20px; white-space: nowrap; }
   .fall:nth-child(2n) { display: none; }
   .fab-entry { width: 98px; height: 98px; right: 10px; bottom: 10px; border-width: 4px; }
@@ -683,6 +721,8 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   .pai-row { gap: 3px; }
   .tablecard__seats li { font-size: .8rem; }
   .site-footer { padding-bottom: 130px; }
+  .section--entry { padding-bottom: 104px; }               /* 下の縁の手牌のぶん(上の .section の指定に負けないよう後に書く) */
+  .tsumo { --tile: 23px; --tile-gap: 2px; bottom: 22px; }   /* ツモって14枚になっても 360px 幅に収まる */
 }
 
 /* ---------- 18. モーション低減 ---------- */
@@ -692,8 +732,8 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   .js .hero__inner > *, .js .hero-lower > *, .js .hero__main .ch, .js .hero__bg img, .js .hero__rays, .js .fall, .js .runner,
   .js .edge img, .js .fab-entry__ring, .js .band__track, .js .section[data-ghost]::after,
   .js .section--about .wrap::before, .js .about__portrait img, .js .btn, .js .btn::after, .js .site-footer__nekko,
-  .anim .reveal.is-visible .sec-title__en .ch, .anim .reveal.is-visible .agari__set,
-  .countdown__cell b.is-bumped, .site-nav.is-open { animation: none !important; }
+  .anim .reveal.is-visible .sec-title__en .ch, .anim .reveal.is-visible .agari__set, .anim .reveal.is-visible .entry__steps li,
+  .countdown__cell b.is-bumped, .site-nav.is-open, .js .cta-ring__line rect { animation: none !important; }
   .js .hero__runners, .js .fall { display: none; }
   .anim .reveal .rv, .anim .reveal .sec-title__en .ch { opacity: 1 !important; transform: none !important; transition: none !important; }
   .js .nav-toggle { opacity: 1; transform: none; pointer-events: auto; }

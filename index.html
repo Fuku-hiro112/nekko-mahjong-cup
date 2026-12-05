@@ -6,7 +6,10 @@
 <!-- EDIT: ページタイトル（Discordに貼ったときのリンク名になります） -->
 <title>ねっ子麻雀大会 ｜ ねっこ集会所</title>
 <!-- EDIT: 説明文（Discordのリンクプレビューに出ます） -->
+<!-- 未定(大会ルール): 進め方は参加人数で変わるため伏せています。確定後、変更が無ければ次の行のコメントを外し、その下の暫定の行を消してください。変更があれば直すか消して、この注記も消してください：
 <meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっこ集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人卓の勝ち上がりトーナメント方式で、優勝者と最高得点者を決めます。">
+-->
+<meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっこ集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人打ちの東風戦で、優勝者と最高得点者を決めます。">
 <!-- 検索結果に出したくないページなので、クローラーには載せない指示を出しています。
      防げるのは「検索からの偶然の発見」だけで、URLを知っている人には効きません。
      Discordのリンクプレビュー（下のog:）は、この指定とは別系統なので従来どおり出ます。 -->
@@ -15,7 +18,10 @@
 <meta property="og:title" content="ねっ子麻雀大会 ｜ ねっこ集会所">
 <!-- ねねち賞は検討中のため伏せています。復活させるときは「・ねねち賞」を戻してください。
      （このページ内の「ねねち賞」は4か所。すべて同じ印のコメントを付けてあります） -->
+<!-- 未定(大会ルール): 上の description と同じ扱いです：
 <meta property="og:description" content="その配牌、咲かせにいこう。2027.01.29(金) 20:00 スタート。応募は1月22日(金)23:59まで。勝ち上がりトーナメントで優勝者・最高得点者を決めます。">
+-->
+<meta property="og:description" content="その配牌、咲かせにいこう。2027.01.29(金) 20:00 スタート。応募は1月22日(金)23:59まで。4人打ちの東風戦で優勝者・最高得点者を決めます。">
 <!-- EDIT: Discordのリンクプレビューに出す画像（sd_generate.py --preset ogp で作り直せます。sd-images.json 参照） -->
 <!-- EDIT: 公開URL。Discord のプレビュー画像は絶対URLでないと出ない -->
 <meta property="og:url" content="https://fuku-hiro112.github.io/nekko-mahjong-cup/">
@@ -83,6 +89,9 @@
 <div class="opening" aria-hidden="true">
   <div class="opening__load">
     <img class="opening__nekko" src="assets/img/nekko-2.webp" alt="">
+    <!-- ねっ子を nekko-1〜3 からランダムに選ぶ。開幕はすぐ出るので、defer の script.js ではなく
+         img の直後で差し替える(先に nekko-2 が一瞬見えるのを防ぐ)。JS が無ければ開幕自体が出ない -->
+    <script>document.querySelector('.opening__nekko').src = 'assets/img/nekko-' + (1 + Math.floor(Math.random() * 3)) + '.webp';</script>
     <p class="opening__text">LOADING...</p>
   </div>
   <div class="opening__card">
@@ -122,7 +131,10 @@
     <li><a href="#about"><b>ABOUT</b><span>大会について</span></a></li>
     <li><a href="#rule"><b>RULE</b><span>麻雀のルール</span></a></li>
     <li><a href="#flow"><b>FLOW</b><span>当日の流れ</span></a></li>
+    <!-- 未定(トーナメント表): トーナメントになるか未定のため、項目ごと伏せています(本文の BRACKET セクションと対)。
+         トーナメントで確定したら、次の行のコメントを外してください。別の形式になったら直すか消して、この注記も消してください：
     <li><a href="#bracket"><b>TABLE</b><span>トーナメント表</span></a></li>
+    -->
     <li class="site-nav__cta"><a href="#entry"><b>ENTRY</b><span>応募する</span></a></li>
   </ul>
 </nav>
@@ -163,7 +175,11 @@
       <img class="runner runner--l" src="assets/img/nekko-1.webp" alt="">
       <img class="runner runner--r" src="assets/img/nekko-3.webp" alt="">
     </div>
+  </section>
 
+  <!-- 背景画像の下に置く部分。題字・キャッチコピー・日時・カウントダウン・応募ボタン。
+       画像の上に載せると人物の顔に重なるため、画像の外(クリーム地)に出している -->
+  <div class="hero-lower">
     <div class="hero__inner">
       <!-- EDIT: 主催サーバー名 -->
       <p class="hero__host"><span>ねっこ集会所 presents</span></p>
@@ -173,11 +189,7 @@
         <span class="hero__main" data-split aria-hidden="true">麻雀大会</span>
       </h1>
     </div>
-  </section>
 
-  <!-- 背景画像の下に置く部分。キャッチコピー・日時・カウントダウン・応募ボタン。
-       画像の上に載せると人物の顔に重なるため、画像の外(クリーム地)に出している -->
-  <div class="hero-lower">
     <!-- EDIT: キャッチコピー -->
     <p class="hero__catch">その配牌、咲かせにいこう。</p>
 
@@ -212,7 +224,7 @@
           <div class="ticket__date">
             <dt>日時</dt>
             <!-- EDIT: 開催日時 -->
-            <dd><span class="ticket__big">1/29</span><span class="ticket__sub">2027 FRI 20:00 START<br>所要はおよそ2時間</span></dd>
+            <dd><span class="ticket__big">1/29</span><span class="ticket__sub">2027 FRI 20:00 START<br>所要はおよそ2時間予定</span></dd>
           </div>
           <div>
             <dt>会場</dt>
@@ -222,7 +234,10 @@
           <div>
             <dt>方式</dt>
             <!-- EDIT: 大会方式 -->
+            <!-- 未定(大会ルール): 進め方は参加人数で変わるため伏せています。確定後、変更が無ければ次の行のコメントを外し、その下の暫定の行を消してください。変更があれば直すか消して、この注記も消してください：
             <dd><strong>4人卓・勝ち上がり</strong>卓分けは運営が抽選</dd>
+            -->
+            <dd><strong>4人打ち・東風戦</strong>進め方は参加人数を見て決定</dd>
           </div>
         </dl>
         <div class="ticket__stub">
@@ -266,7 +281,10 @@
         <div class="about__card rv">
           <!-- EDIT: 大会概要の本文 -->
           <p class="about__lead">麻雀を、ねっこのみんなで囲む大会です。</p>
+          <!-- 未定(大会ルール): 進め方は参加人数で変わるため伏せています。確定後、変更が無ければ次の行のコメントを外し、その下の暫定の行を消してください。変更があれば直すか消して、この注記も消してください：
           <p>4人卓の勝ち上がりトーナメントで行います。トーナメント表の段数と勝ち抜け順位は、参加人数によって変わります。どの卓に入るかは<strong>運営が事前に抽選で決めます</strong>ので、当日は案内された部屋に入るだけで大丈夫です。</p>
+          -->
+          <p>4人打ちの東風戦で行います。大会の進め方は参加人数によって変わるため、<strong>まだ未定。</strong>決まり次第このページに載せます。どの卓に入るかは<strong>運営が事前に抽選で決めます</strong>ので、当日は案内された部屋に入るだけで大丈夫です。</p>
           <p>ルールは下の「RULE」で、あがりの基本の形だけ予習しておくと、当日そのまま座れます。くわしく知りたい人向けの資料も用意しています。観戦だけの参加も歓迎です。</p>
           <p class="about__portrait" data-img-slot hidden>
             <img src="assets/img/nene.webp" alt="">
@@ -277,7 +295,7 @@
           <div>
             <dt>開催日時</dt>
             <!-- EDIT: 開催日時（ヒーローと揃えてください） -->
-            <dd><strong>2027年1月29日（金）20:00</strong>所要はだいたい2時間くらい</dd>
+            <dd><strong>2027年1月29日（金）20:00</strong>所要はだいたい2時間予定</dd>
           </div>
           <div>
             <dt>会場</dt>
@@ -287,7 +305,10 @@
           <div>
             <dt>大会方式</dt>
             <!-- EDIT: 大会方式 -->
+            <!-- 未定(大会ルール): 進め方は参加人数で変わるため伏せています。確定後、変更が無ければ次の行のコメントを外し、その下の暫定の行を消してください。変更があれば直すか消して、この注記も消してください：
             <dd>4人卓の勝ち上がりトーナメント<br>段数・勝ち抜け順位は参加人数で変動<br>（CPUは勝ち上がりません）</dd>
+            -->
+            <dd>4人打ち・東風戦<br>進め方は参加人数で変わるため未定<br>決まり次第このページに載せます</dd>
           </div>
           <div>
             <dt>参加資格</dt>
@@ -334,23 +355,30 @@
         <a class="btn btn--primary" href="https://drive.google.com/file/d/1F1GIzbtk6V5Je8wKM_t22fT5ItzdxJiz/view" target="_blank" rel="noopener noreferrer">初心者向けの資料を開く</a>
       </div>
 
-      <h3 class="rule__subtitle rv"><span>この大会のルール</span></h3>
+      <h3 class="rule__subtitle rv"><span>この大会のルール（仮）</span></h3>
       <dl class="rules rv">
         <!-- EDIT: 大会独自ルール（項目を増減してもレイアウトは崩れません） -->
+        <!-- 未定(大会ルール): 進め方は参加人数で変わるため伏せています。確定後、変更が無ければ次の4行のコメントを外し、その下の「大会の進め方」の項目を消してください。変更があれば直すか消して、この注記も消してください：
         <div>
           <dt>勝ち上がり方式</dt>
           <dd>4人卓で対局し、上位が次の卓へ進みます。トーナメント表の段数と勝ち抜け順位は参加人数によって変わるため、当日発表します。</dd>
         </div>
-        <!-- EDIT(仮置き): 東風戦か半荘か、持ち点、赤ドラの有無など、対局の取り決めは主催者が決めて書き換えてください。 -->
+        -->
+        <div>
+          <dt>大会の進め方</dt>
+          <dd>勝ち上がりの方式などの進め方は、参加人数によって変わるため<strong>まだ未定。</strong>決まり次第このページに載せます。</dd>
+        </div>
+        <!-- EDIT(仮置き): 持ち点、赤ドラの有無など、残りの取り決めは主催者が決めて書き換えてください。 -->
         <div>
           <dt>対局の取り決め</dt>
-          <dd>東風戦か半荘か、持ち点、赤ドラの有無といった細かい取り決めは、<strong>決まり次第このページに載せます。</strong></dd>
+          <dd><strong>4人打ちの東風戦</strong>で対局します。持ち点や赤ドラの有無といった細かい取り決めは、決まり次第このページに載せます。</dd>
         </div>
         <div>
           <dt>最高得点者</dt>
           <dd>ゲーム終了時の点数が最も高かった人を表彰します。集計のため、<strong>各卓の結果はスクリーンショットを撮って運営に送ってください。</strong>同卓の1人ぶんで十分です。撮り逃したときは、<strong>点数を自己申告してもらえれば集計できます。</strong></dd>
         </div>
-        <!-- EDIT(仮置き): 旧ページの運用をそのまま引き継いだ文言です。麻雀でも同じ運用か確認してください。 -->
+        <!-- 未定(大会ルール): 人数の扱いは進め方しだいのため伏せています。確定後、変更が無ければ次の8行のコメントを外してください。変更があれば直すか消して、この注記も消してください。
+             (もとの注記: 旧ページの運用をそのまま引き継いだ文言です。麻雀でも同じ運用か確認してください。)
         <div>
           <dt>人数が半端なとき</dt>
           <dd>4人に満たない卓は、<strong>空いた席にCPUが入ります。</strong>人数合わせはしないので、その卓はCPUを交えて対局してください。</dd>
@@ -359,6 +387,7 @@
           <dt>CPUが上位に入ったら</dt>
           <dd>CPUは勝ち上がりません。<strong>CPUが上位に入った場合は、その下の順位の人が繰り上がって次の卓へ進みます。</strong>CPUに負けても、まだ望みはあります。</dd>
         </div>
+        -->
         <div>
           <dt>卓分けは抽選</dt>
           <dd>どの卓に入るかは運営が事前に抽選で決めます。当日は案内された卓に入るだけです。</dd>
@@ -413,25 +442,27 @@
   </section>
 
   <!-- ============ BRACKET ============ -->
+  <!-- 未定(トーナメント表): トーナメントになるか未定のため、セクションごと伏せています(上のナビの TABLE と対)。
+       トーナメントで確定したら、このコメントを外してセクションを戻してください。別の形式になったら直すか消して、この注記も消してください。
+       伏せている間は、style.css の「.section--flow + .section--entry」で FLOW と ENTRY の境目の色を合わせています。戻せばその指定は自動で効かなくなります。
+       (コメントは入れ子にできないため、中にあった注記をここへ移しています。戻すときに必要なら書き戻してください)
+       - EDIT: トーナメント表の前置き … 下の section__lead の文
+       - EDIT: data-sheet はスプレッドシートID。URL の /d/ と /edit の間にある長い文字列です。
+           https://docs.google.com/spreadsheets/d/【ここ】/edit
+         空のままなら「当日をお楽しみに」が出たままになります。
+       - bracket__empty の段落は、スプレッドシートが読めたら script.js が差し替えます。
+         読めないとき(未設定・非公開・JSが動かない)はそのまま残ります。
   <section class="section section--bracket reveal" id="bracket" data-ghost="TABLE TABLE TABLE TABLE">
     <div class="wrap">
       <h2 class="sec-title rv"><span class="sec-title__en" data-split>TABLE</span><span class="sec-title__ja">トーナメント表</span></h2>
-      <!-- EDIT: トーナメント表の前置き -->
       <p class="section__lead rv">卓分けは当日、イベントルームで発表します。ここに出るので、自分がどの卓かはこのページで確認できます。勝ち上がりも対局が終わるたびに更新します。</p>
 
-      <!-- EDIT: トーナメント表のスプレッドシートID
-           Googleスプレッドシートの URL の /d/ と /edit の間にある長い文字列です。
-             https://docs.google.com/spreadsheets/d/【ここ】/edit
-           空のままなら、下の「当日をお楽しみに」が出たままになります。 -->
       <div class="bracket rv" data-sheet="1VeqSIWl6JMTMYc4wj1md6aqxQi27ZRZuN6nxw1JXEPI" data-sheet-name="トーナメント表">
-        <!-- ここから下は、スプレッドシートが読めたら script.js が差し替えます。
-             読めないとき（未設定・非公開・JSが動かない）はこのまま残ります。 -->
-        <!-- BRACKET:START -->
         <p class="bracket__empty">当日をお楽しみに。ここに卓分けが出ます。</p>
-        <!-- BRACKET:END -->
       </div>
     </div>
   </section>
+  -->
 
   <!-- ============ ENTRY ============ -->
   <section class="section section--entry reveal" id="entry">
@@ -457,11 +488,20 @@
       </ol>
 
       <div class="entry__cta rv">
-        <!-- EDIT: ここをGoogleフォームのURLに差し替えてください -->
-        <a class="btn btn--cta" href="https://docs.google.com/forms/d/1JwZBkbLWYVfZfoZnBnOH2vhJnd6PvGArwMwSDsZ09xo/viewform" target="_blank" rel="noopener noreferrer">応募フォームを開く</a>
+        <!-- 応募ボタンの周りを点線が回る。輪の大きさ(角の丸み)は script.js がボタンの大きさに合わせる -->
+        <span class="cta-ring">
+          <svg class="cta-ring__line" aria-hidden="true"><rect pathLength="100"></rect></svg>
+          <!-- EDIT: ここをGoogleフォームのURLに差し替えてください -->
+          <a class="btn btn--cta" href="https://docs.google.com/forms/d/1JwZBkbLWYVfZfoZnBnOH2vhJnd6PvGArwMwSDsZ09xo/viewform" target="_blank" rel="noopener noreferrer">応募フォームを開く</a>
+        </span>
         <!-- EDIT: 応募締切 -->
         <p class="entry__deadline">応募締切：2027年1月22日（金）23:59 ／ 開催：1月29日（金）20:00</p>
       </div>
+    </div>
+
+    <!-- 下の縁で、ツモって捨てるをくり返す手牌(飾り)。動かすのは script.js。JS が無ければ並んだまま -->
+    <div class="tsumo" aria-hidden="true">
+      <svg class="pai"><use href="#t-m1"></use></svg><svg class="pai"><use href="#t-m2"></use></svg><svg class="pai"><use href="#t-m3"></use></svg><svg class="pai"><use href="#t-p4"></use></svg><svg class="pai"><use href="#t-p5"></use></svg><svg class="pai"><use href="#t-p6"></use></svg><svg class="pai"><use href="#t-s2"></use></svg><svg class="pai"><use href="#t-s3"></use></svg><svg class="pai"><use href="#t-s4"></use></svg><svg class="pai"><use href="#t-s8"></use></svg><svg class="pai"><use href="#t-z1"></use></svg><svg class="pai"><use href="#t-z5"></use></svg><svg class="pai"><use href="#t-z7"></use></svg>
     </div>
   </section>
 

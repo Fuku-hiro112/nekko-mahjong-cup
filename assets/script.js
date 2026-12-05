@@ -11,6 +11,7 @@
  *  4. スクロール状態 … ヒーローを過ぎたら MENU ボタンを出す
  *  5. メニュー開閉   … 全画面メニュー
  *  6. トーナメント表 … Googleスプレッドシートを読んで組み立て
+ *  7. 参加のしかた   … 応募ボタンを囲む点線の大きさ合わせと、手牌のツモ・打牌
  *
  * 配牌の演出はCSSだけで完結させてあります。
  * このファイルの読み込みに失敗しても、本文が隠れたままになることはありません。
@@ -368,5 +369,61 @@
     tag.async = true;
     // 読めなかったときは、HTMLに書いてある「当日をお楽しみに」がそのまま残る
     document.head.appendChild(tag);
+  }
+
+  /* ---------- 7. 参加のしかた ---------- */
+
+  // 応募ボタンを囲む点線。角の丸みをボタンの高さの半分にしたいが、SVG の rect は
+  // 割合で指定すると幅基準になって楕円になるので、実寸を測って入れる。輪はボタンの 14px 外側(CSS の inset と同じ)
+  var ring = document.querySelector('.cta-ring');
+  if (ring) {
+    var ringRect = ring.querySelector('rect');
+    var PAD = 14, STROKE = 4;
+    var sizeRing = function () {
+      var w = ring.offsetWidth + PAD * 2 - STROKE, h = ring.offsetHeight + PAD * 2 - STROKE;
+      ringRect.setAttribute('x', STROKE / 2);
+      ringRect.setAttribute('y', STROKE / 2);
+      ringRect.setAttribute('width', w);
+      ringRect.setAttribute('height', h);
+      ringRect.setAttribute('rx', h / 2);
+    };
+    sizeRing();
+    if ('ResizeObserver' in window) new ResizeObserver(sizeRing).observe(ring);
+  }
+
+  // 手牌のツモ・打牌。約3秒ごとに右端へ1枚ツモり、少し間をおいてどれか1枚を捨てる(13枚に戻る)。
+  // セクションが画面外のときとタブが裏のときは進めない。動きを減らす設定では並べたまま動かさない。
+  var hand = document.querySelector('.tsumo');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hand && !reduce) {
+    var KINDS = [];
+    ['m', 'p', 's'].forEach(function (s) { for (var n = 1; n <= 9; n++) KINDS.push(s + n); });
+    for (var z = 1; z <= 7; z++) KINDS.push('z' + z);
+    var SVG = 'http://www.w3.org/2000/svg';
+
+    var handVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        handVisible = entries[0].isIntersecting;
+      }).observe(hand);
+    }
+
+    setInterval(function () {
+      if (!handVisible || document.hidden) return;
+      // ツモ
+      var tile = document.createElementNS(SVG, 'svg');
+      tile.setAttribute('class', 'pai is-drawn');
+      var use = document.createElementNS(SVG, 'use');
+      use.setAttribute('href', '#t-' + KINDS[Math.floor(Math.random() * KINDS.length)]);
+      tile.appendChild(use);
+      hand.appendChild(tile);
+      // 打牌(ツモった牌も含めた14枚から1枚)
+      setTimeout(function () {
+        var tiles = hand.querySelectorAll('.pai:not(.is-discarded)');
+        var out = tiles[Math.floor(Math.random() * tiles.length)];
+        out.classList.add('is-discarded');
+        out.addEventListener('animationend', function () { out.remove(); }, { once: true });
+      }, 800);
+    }, 3000);
   }
 })();
