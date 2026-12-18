@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- EDIT: ページタイトル（Discordに貼ったときのリンク名になります） -->
-<title>ねっ子麻雀大会 ｜ ねっこ集会所</title>
+<title>ねっ子麻雀大会 ｜ ねっ子の集会所</title>
 <!-- EDIT: 説明文（Discordのリンクプレビューに出ます） -->
 <!-- 未定(大会ルール): 進め方は参加人数で変わるため伏せています。確定後、変更が無ければ次の行のコメントを外し、その下の暫定の行を消してください。変更があれば直すか消して、この注記も消してください：
-<meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっこ集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人卓の勝ち上がりトーナメント方式で、優勝者と最高得点者を決めます。">
+<meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっ子の集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人卓の勝ち上がりトーナメント方式で、優勝者と最高得点者を決めます。">
 -->
-<meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっこ集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人打ちの東風戦（決勝の1戦のみ半荘戦）で、優勝者と最高得点者を決めます。">
+<meta name="description" content="2027年1月29日(金)20:00より、Discord「ねっ子の集会所」で開催する麻雀大会の案内ページです。応募は1月22日(金)23:59まで。4人打ちの東風戦（決勝の1戦のみ半荘戦）で、優勝者と最高得点者を決めます。">
 <!-- 検索結果に出したくないページなので、クローラーには載せない指示を出しています。
      防げるのは「検索からの偶然の発見」だけで、URLを知っている人には効きません。
      Discordのリンクプレビュー（下のog:）は、この指定とは別系統なので従来どおり出ます。 -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ねっ子麻雀大会 ｜ ねっこ集会所">
+<meta property="og:title" content="ねっ子麻雀大会 ｜ ねっ子の集会所">
 <!-- ねねち賞は検討中のため伏せています。復活させるときは「・ねねち賞」を戻してください。
-     （このページ内の「ねねち賞」は4か所。すべて同じ印のコメントを付けてあります） -->
+     （伏せてあるのは2か所: ABOUT の「表彰」と、FLOW の「06 結果発表・解散」。どちらも同じ書き出しのコメントの中に、戻すための行があります） -->
 <!-- 未定(大会ルール): 上の description と同じ扱いです：
 <meta property="og:description" content="その配牌、咲かせにいこう。2027.01.29(金) 20:00 スタート。応募は1月22日(金)23:59まで。勝ち上がりトーナメントで優勝者・最高得点者を決めます。">
 -->
@@ -91,7 +91,7 @@
 <div class="opening" aria-hidden="true">
   <div class="opening__load">
     <img class="opening__nekko" src="assets/img/nekko-2.webp" alt="">
-    <!-- ねっ子を nekko-1〜3 からランダムに選ぶ。開幕はすぐ出るので、defer の script.js ではなく
+    <!-- ねっ子を nekko-1〜3 からランダムに選ぶ。開幕はすぐ出るので、defer で読む assets/js/ のファイルではなく
          img の直後で差し替える(先に nekko-2 が一瞬見えるのを防ぐ)。JS が無ければ開幕自体が出ない -->
     <script>document.querySelector('.opening__nekko').src = 'assets/img/nekko-' + (1 + Math.floor(Math.random() * 3)) + '.webp';</script>
     <p class="opening__text">LOADING...</p>
@@ -186,7 +186,7 @@
     <div class="hero__inner">
       <div class="hero__above">
         <!-- EDIT: 主催サーバー名 -->
-        <p class="hero__host"><span>ねっこ集会所 presents</span></p>
+        <p class="hero__host"><span>ねっ子の集会所 presents</span></p>
         <!-- EDIT: 大会名(下の h1 の aria-label と揃えてください) -->
         <span class="hero__sub" aria-hidden="true">ねっ子</span>
       </div>
@@ -201,7 +201,7 @@
     <!-- EDIT: 開催日時。下のカウントダウンの data-deadline とも揃えてください -->
     <p class="hero__when">
       <span class="hero__day">1<i>/</i>29</span>
-      <span class="hero__detail"><b>FRI 20:00 START</b>Discord「ねっこ集会所」</span>
+      <span class="hero__detail"><b>FRI 20:00 START</b>Discord「ねっ子の集会所」</span>
     </p>
 
     <!-- カウントダウン（JSが有効なときだけ表示。日時はHTML側にも書いてあります） -->
@@ -234,7 +234,7 @@
           <div>
             <dt>会場</dt>
             <!-- EDIT: 会場 -->
-            <dd><strong>Discord</strong>ねっこ集会所のイベントルーム</dd>
+            <dd><strong>Discord</strong>ねっ子の集会所のイベントルーム</dd>
           </div>
           <div>
             <dt>方式</dt>
@@ -305,7 +305,7 @@
           <div>
             <dt>会場</dt>
             <!-- EDIT: 会場 -->
-            <dd>Discord「ねっこ集会所」<br>イベントルームに集合 → 卓ごとのVCへ</dd>
+            <dd>Discord「ねっ子の集会所」<br>イベントルームに集合 → 卓ごとのVCへ</dd>
           </div>
           <div>
             <dt>大会方式</dt>
@@ -318,7 +318,7 @@
           <div>
             <dt>参加資格</dt>
             <!-- EDIT: 参加資格 -->
-            <dd>ねっこ集会所のメンバー</dd>
+            <dd>ねっ子の集会所のメンバー</dd>
           </div>
           <div>
             <dt>表彰</dt>
@@ -460,7 +460,7 @@
        - EDIT: data-sheet はスプレッドシートID。URL の /d/ と /edit の間にある長い文字列です。
            https://docs.google.com/spreadsheets/d/【ここ】/edit
          空のままなら「当日をお楽しみに」が出たままになります。
-       - bracket__empty の段落は、スプレッドシートが読めたら script.js が差し替えます。
+       - bracket__empty の段落は、スプレッドシートが読めたら assets/js/bracket.js が差し替えます。
          読めないとき(未設定・非公開・JSが動かない)はそのまま残ります。
   <section class="section section--bracket reveal" id="bracket" data-ghost="TABLE TABLE TABLE TABLE">
     <div class="wrap">
@@ -484,7 +484,7 @@
         <!-- EDIT: エントリー手順 -->
         <li class="rv">
           <h3>Googleフォームを開く</h3>
-          <p>下のボタンから応募フォームへ。ねっこ集会所のメンバーであれば、どなたでも応募できます。</p>
+          <p>下のボタンから応募フォームへ。ねっ子の集会所のメンバーであれば、どなたでも応募できます。</p>
         </li>
         <li class="rv">
           <h3>名前などを入力する</h3>
@@ -498,7 +498,7 @@
       </ol>
 
       <div class="entry__cta rv">
-        <!-- 応募ボタンの周りを点線が回る。輪の大きさ(角の丸み)は script.js がボタンの大きさに合わせる -->
+        <!-- 応募ボタンの周りを点線が回る。輪の大きさ(角の丸み)は assets/js/entry-ring.js がボタンの大きさに合わせる -->
         <span class="cta-ring">
           <svg class="cta-ring__line" aria-hidden="true"><rect pathLength="100"></rect></svg>
           <!-- EDIT: ここをGoogleフォームのURLに差し替えてください -->
@@ -509,7 +509,7 @@
       </div>
     </div>
 
-    <!-- 下の縁で、ツモって捨てるをくり返す手牌(飾り)。動かすのは script.js。JS が無ければ並んだまま -->
+    <!-- 下の縁で、ツモって捨てるをくり返す手牌(飾り)。動かすのは assets/js/tsumo.js。JS が無ければ並んだまま -->
     <div class="tsumo" aria-hidden="true">
       <svg class="pai"><use href="#t-m1"></use></svg><svg class="pai"><use href="#t-m2"></use></svg><svg class="pai"><use href="#t-m3"></use></svg><svg class="pai"><use href="#t-p4"></use></svg><svg class="pai"><use href="#t-p5"></use></svg><svg class="pai"><use href="#t-p6"></use></svg><svg class="pai"><use href="#t-s2"></use></svg><svg class="pai"><use href="#t-s3"></use></svg><svg class="pai"><use href="#t-s4"></use></svg><svg class="pai"><use href="#t-s8"></use></svg><svg class="pai"><use href="#t-z1"></use></svg><svg class="pai"><use href="#t-z5"></use></svg><svg class="pai"><use href="#t-z7"></use></svg>
     </div>
@@ -537,6 +537,16 @@
   </div>
 </footer>
 
-<script src="assets/script.js" defer></script>
+<!-- 演出と動き。役割ごとに1ファイルで、各ファイルの先頭に何をするかが書いてあります。
+     bracket-core.js は bracket.js より前に置いてください -->
+<script src="assets/js/reveal.js" defer></script>
+<script src="assets/js/split-text.js" defer></script>
+<script src="assets/js/img-slot.js" defer></script>
+<script src="assets/js/countdown.js" defer></script>
+<script src="assets/js/nav.js" defer></script>
+<script src="assets/js/bracket-core.js" defer></script>
+<script src="assets/js/bracket.js" defer></script>
+<script src="assets/js/entry-ring.js" defer></script>
+<script src="assets/js/tsumo.js" defer></script>
 </body>
 </html>

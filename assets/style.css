@@ -24,6 +24,8 @@
   --mint-soft: #C3F3DA;
   --sky:       #6FD3F5;           /* 空 */
   --sky-soft:  #C9EFFC;
+  --sky-mid:   #A8E4FA;           /* RULE の下端。次の FLOW の上辺の波も同じ色にしてつなげる */
+  --peach:     #FFE9C4;           /* FLOW の下端。次のセクション(TABLE、伏せている間は ENTRY)の上辺の波も同じ色 */
   --ink:       #3B2142;           /* 墨紫。文字・縁・影 */
   --ink-soft:  #6A5470;           /* 補足文字(白・クリーム・陽光・空の上で 5.7:1 以上) */
   --white:     #FFFFFF;
@@ -200,7 +202,8 @@ img { max-width: 100%; }
   transition: transform .25s var(--bounce), opacity .25s ease;
 }
 .js .nav-toggle { opacity: 0; transform: translateY(-24px) scale(.8); pointer-events: none; }
-.js .is-past-hero .nav-toggle, .js .nav-toggle[aria-expanded="true"] { opacity: 1; transform: none; pointer-events: auto; }
+/* .js と .is-past-hero はどちらも html に付くので、間を空けずに続けて書く(空けると「中の要素」の意味になり、当たらない) */
+.js.is-past-hero .nav-toggle, .js .nav-toggle[aria-expanded="true"] { opacity: 1; transform: none; pointer-events: auto; }
 .nav-toggle:hover { transform: scale(1.08) rotate(4deg) !important; }
 .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
   display: block; width: 28px; height: 4px; border-radius: 4px; background: var(--ink);
@@ -416,8 +419,9 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .band { overflow: hidden; margin: 56px -3vw 0; padding: 12px 0; background: var(--ink); border-block: 4px solid var(--white); transform: rotate(-1.6deg); position: relative; z-index: 3; }
 .band__track { display: flex; width: max-content; }
 .band__track span { flex: none; padding-right: .4em; white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.2rem, 3vw, 1.9rem); letter-spacing: .1em; color: var(--sun); }
-.js .band__track { animation: band 34s linear infinite; }
-@keyframes band { to { transform: translateX(-50%); } }
+.js .band__track { animation: marquee 34s linear infinite; }
+/* 横に流れ続ける。中身を偶数回くり返しておき、半分ずらすと継ぎ目なくつながる(帯と、セクション背後の巨大な文字) */
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- 8. セクション共通 ---------- */
 .section { position: relative; padding: 120px 0 112px; overflow: hidden; }
@@ -428,8 +432,7 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   font-family: var(--font-display); font-size: clamp(8rem, 22vw, 17rem); line-height: 1;
   color: var(--white); opacity: .5; pointer-events: none; user-select: none;
 }
-.js .section[data-ghost]::after { animation: ghost 60s linear infinite; }
-@keyframes ghost { to { transform: translateX(-50%); } }
+.js .section[data-ghost]::after { animation: marquee 60s linear infinite; }
 
 .sec-title { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 0 30px; }
 .sec-title__en { font-size: clamp(4rem, 14vw, 9.4rem); line-height: 1; letter-spacing: .01em; }
@@ -450,7 +453,7 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 @keyframes dots { to { background-position: 40px 40px; } }
 
 .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
-.about__card, .facts, .tray, .agari {
+.about__card, .facts, .agari {
   background: var(--white); border: 5px solid var(--ink); border-radius: 36px; box-shadow: 0 10px 0 var(--ink);
 }
 .about__card { padding: 34px clamp(24px, 4vw, 40px) 12px; }
@@ -473,42 +476,23 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .facts strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
 
 /* ---------- 10. RULE ---------- */
-.section--rule { background: linear-gradient(180deg, var(--sky-soft) 0%, #A8E4FA 100%); }
+.section--rule { background: linear-gradient(180deg, var(--sky-soft) 0%, var(--sky-mid) 100%); }
 .section--rule::before, .section--flow::before, .section--bracket::before, .section--entry::before {
   content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 24px; z-index: 2;
   background: radial-gradient(circle at 50% 0, var(--prev, var(--pink-soft)) 0 13px, transparent 13.5px) repeat-x;
   background-size: 38px 24px;
 }
 .section--rule { --prev: var(--pink-soft); }
-.section--flow { --prev: #A8E4FA; }
-.section--bracket { --prev: #FFE9C4; }
+.section--flow { --prev: var(--sky-mid); }
+.section--bracket { --prev: var(--peach); }
 .section--entry { --prev: var(--mint-soft); }
 /* TABLE(トーナメント表)を伏せている間は FLOW の直後が ENTRY になるので、境目の波を FLOW の終わりの色にする。
    TABLE を戻すと FLOW と ENTRY が隣り合わなくなり、この指定は効かなくなる */
-.section--flow + .section--entry { --prev: #FFE9C4; }
+.section--flow + .section--entry { --prev: var(--peach); }
 
 .rule__subtitle { margin: 72px 0 26px; }
 .rule__subtitle span { display: inline-block; padding: 6px 28px; font-weight: 900; font-size: 1.25rem; letter-spacing: .08em; color: var(--white); background: var(--ink); border-radius: 999px; transform: rotate(-1.5deg); font-family: var(--font-body); }
 .section__lead + .rule__subtitle { margin-top: 0; }
-
-.tray { display: grid; gap: 0; padding: 12px clamp(18px, 3vw, 34px); }
-.paitype { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 3px dashed var(--sky-soft); }
-.paitype:last-child { border-bottom: 0; }
-.paitype h4 { font-size: 1.3rem; }
-.paitype small { display: block; font-family: var(--font-body); font-weight: 900; font-size: .72rem; letter-spacing: .16em; color: var(--ink-soft); }
-.pai-row { display: flex; gap: 5px; min-width: 0; }
-.pai-row .pai { flex: 1 1 0; min-width: 0; max-width: 58px; width: auto; }
-
-.sets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.set { padding: 26px 26px 22px; background: var(--white); border: 5px solid var(--ink); border-radius: 30px; box-shadow: 0 8px 0 var(--ink); }
-.set:nth-child(1) { background: var(--pink-soft); }
-.set:nth-child(2) { background: var(--sun); }
-.set:nth-child(3) { background: var(--mint-soft); }
-.set__tiles { display: flex; gap: 4px; margin-bottom: 18px; }
-.set .pai { width: 50px; }
-.set h4 { margin-bottom: 8px; font-size: 1.2rem; }
-.set small { margin-left: .8em; font-family: var(--font-body); font-weight: 900; font-size: .8rem; letter-spacing: .12em; }
-.set p { margin: 0; font-size: .92rem; }
 
 .agari { padding: 34px clamp(18px, 3vw, 36px) 26px; }
 .agari__hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px clamp(16px, 3vw, 34px); }
@@ -540,7 +524,7 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .rules dd { font-size: .94rem; line-height: 1.85; }
 
 /* ---------- 11. FLOW ---------- */
-.section--flow { background: linear-gradient(180deg, var(--pink-soft) 0%, #FFE9C4 100%); }
+.section--flow { background: linear-gradient(180deg, var(--pink-soft) 0%, var(--peach) 100%); }
 .setlist { display: grid; gap: 22px; max-width: 880px; margin-inline: auto; }
 .setlist li {
   display: grid; grid-template-columns: 86px 1fr; gap: clamp(16px, 3vw, 28px); align-items: center;
@@ -561,9 +545,9 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .setlist p { margin: 0; font-size: .94rem; }
 
 /* ---------- 12. TABLE ----------
-   中身は script.js が組み立てる(.rounds > .round > .round__tables > .tablecard > .tablecard__seats > li)。
+   中身は js/bracket.js が組み立てる(.rounds > .round > .round__tables > .tablecard > .tablecard__seats > li)。
    各卓は、東南西北の4席が卓を囲む形。 */
-.section--bracket { background: linear-gradient(180deg, #FFE9C4 0%, var(--mint-soft) 100%); }
+.section--bracket { background: linear-gradient(180deg, var(--peach) 0%, var(--mint-soft) 100%); }
 .rounds { display: grid; gap: 60px; }
 .round__label { display: inline-block; margin: 0 0 24px; padding: 6px 28px; font-family: var(--font-body); font-weight: 900; font-size: 1.25rem; letter-spacing: .08em; color: var(--white); background: var(--ink); border-radius: 999px; transform: rotate(-1.5deg); }
 .round__tables { display: grid; gap: 28px; justify-content: start; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 300px)); }
@@ -623,19 +607,21 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 .entry__deadline { display: inline-block; margin: 30px 0 0; padding: 6px 24px; font-weight: 900; font-size: .92rem; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; }
 
 /* 応募ボタンの周りを回る点線。ボタンは光の筋のため overflow:hidden なので、外側の包みに SVG で描く。
-   rect の位置・大きさ・角の丸み(高さの半分)は script.js §7 がボタンに合わせて入れる。
+   rect の位置・大きさ・角の丸み(高さの半分)は js/entry-ring.js がボタンに合わせて入れる。
    pathLength=100 に対して 1周 40個(2.5刻み)の点にしてあり、継ぎ目が出ない */
-.cta-ring { position: relative; display: inline-block; vertical-align: middle; margin: 14px; }   /* 輪(14px 外側)が締切の札に重ならないだけ空ける */
-.cta-ring__line { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); overflow: visible; pointer-events: none; }
-.cta-ring__line rect { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1.1 1.4; }
+/* --ring-pad: 輪をボタンのどれだけ外側に描くか。--ring-stroke: 線の太さ。js/entry-ring.js もこの2つを読んで rect の大きさを決める */
+.cta-ring { --ring-pad: 14px; --ring-stroke: 4px; position: relative; display: inline-block; vertical-align: middle; margin: var(--ring-pad); }   /* 輪が締切の札に重ならないだけ空ける */
+.cta-ring__line { position: absolute; inset: calc(var(--ring-pad) * -1); width: calc(100% + var(--ring-pad) * 2); height: calc(100% + var(--ring-pad) * 2); overflow: visible; pointer-events: none; }
+.cta-ring__line rect { fill: none; stroke: var(--ink); stroke-width: var(--ring-stroke); stroke-linecap: round; stroke-dasharray: 1.1 1.4; }
 .js .cta-ring__line rect { animation: ring-run 14s linear infinite; }
 @keyframes ring-run { to { stroke-dashoffset: -100; } }
 
-/* ツモと打牌。セクションの下の縁(壁紙の卓のあたり)に13枚の手牌を並べ、script.js §7 が約3秒ごとに
+/* ツモと打牌。セクションの下の縁(壁紙の卓のあたり)に13枚の手牌を並べ、js/tsumo.js が約3秒ごとに
    右端へ1枚ツモって(.is-drawn)、どれか1枚を捨てる(.is-discarded: 持ち上げてから手前へ落ち、幅を詰める) */
 .section--entry { padding-bottom: 150px; }
 .tsumo { --tile: 40px; --tile-gap: 4px; position: absolute; left: 50%; bottom: 26px; z-index: 1; display: flex; align-items: flex-end; gap: var(--tile-gap); translate: -50% 0; pointer-events: none; }
 .tsumo .pai { width: var(--tile); }
+/* 動きの長さは js/tsumo.js の間隔に収める: tsumo-in < 打牌までの間(0.8秒)、tsumo-out < 次のツモまでの残り(3 − 0.8 秒) */
 .tsumo .is-drawn { animation: tsumo-in .45s var(--ease) both; }
 .tsumo .is-discarded { animation: tsumo-out .6s ease-in forwards; }
 @keyframes tsumo-in { from { opacity: 0; transform: translate(48px, -18px) rotate(10deg); } }
@@ -664,10 +650,10 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   filter: drop-shadow(0 4px 0 rgba(59, 33, 66, .32));
   transition: transform .3s var(--bounce);
 }
-.pai-row .pai:hover, .agari__tiles .pai:hover, .set__tiles .pai:hover { transform: translateY(-9px) rotate(-5deg) scale(1.08); }
+.agari__tiles .pai:hover { transform: translateY(-9px) rotate(-5deg) scale(1.08); }
 
 /* ---------- 16. 動き(reveal) ----------
-   .anim は script.js が付ける。JS が動かなければ本文は隠れない。 */
+   .anim は js/reveal.js が付ける。JS が動かなければ本文は隠れない。 */
 .anim .reveal .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--bounce); transition-delay: calc(var(--d, 0) * 90ms); }
 .anim .reveal.is-visible .rv { opacity: 1; transform: none; }
 .anim .reveal .sec-title__en .ch { opacity: 0; }
@@ -694,13 +680,10 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
 }
 @media (max-width: 900px) {
   .about, .rules, .entry__steps { grid-template-columns: 1fr; }
-  .sets { grid-template-columns: 1fr; }
   .schedule__list { grid-template-columns: 1fr 1fr; }
   .ticket { grid-template-columns: 1fr; }
   .ticket__main { border-radius: 28px 28px 0 0; background: var(--white); }
   .ticket__stub { border-left: 0; border-top: 4px dashed var(--ink); border-radius: 0 0 28px 28px; background: var(--sun); }
-  .paitype { grid-template-columns: 1fr; gap: 10px; }
-  .paitype small { display: inline; margin-left: .8em; }
 }
 @media (max-width: 760px) {
   .section { padding: 84px 0 76px; }
@@ -726,7 +709,6 @@ html:not(.js) .site-nav { position: static; display: block; padding: 16px 20px; 
   .setlist__num { width: 58px; height: 80px; font-size: 1.8rem; }
   .agari .pai { width: clamp(22px, 6.4vw, 36px); }
   .agari__hand { gap: 20px 12px; }
-  .pai-row { gap: 3px; }
   .tablecard__seats li { font-size: .8rem; }
   .site-footer { padding-bottom: 130px; }
   .section--entry { padding-bottom: 104px; }               /* 下の縁の手牌のぶん(上の .section の指定に負けないよう後に書く) */
